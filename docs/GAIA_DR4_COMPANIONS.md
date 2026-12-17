@@ -43,9 +43,9 @@ The control cannot rule out a spurious Gaia detection beside a bright star, beca
 | 4372709335096842624 | 18.26 | 1.4 / 39 | 14.30 | none (outside VHS; not resolved by LS DR10) | needs high-resolution imaging |
 | 1557363701402361344 | 17.91 | 5.2 / 245 | 18.30 | PS1 i−z = 1.53, z−y = 0.90 | about M9–L1; the primary is itself a late M |
 | 828682333108939008 | 17.48 | 4.0 / 189 | 17.07 | PS1 i−z = 1.39, z−y = 1.03 | about M9–L0 |
-| 2359790173568843136 | 16.83 | 1.9 / 80 | 13.53 | PS1 match is the primary | unresolved |
-| 2139666708740842880 | 16.66 | 4.8 / 257 | 9.90 | PS1 source at 1.4″ is blue (i−z = 0.6) | possibly spurious |
-| 1222747334853673600 | 16.36 | 2.0 / 89 | 12.52 | PS1 match is the primary | parallaxes differ by 2.9σ |
+| 2359790173568843136 | 16.83 | 1.9 / 80 | 13.53 | LS DR10 resolves a PSF source at the Gaia position, i−z = 1.32 | late M; real |
+| 2139666708740842880 | 16.66 | 4.8 / 257 | 9.90 | PS1 source at 1.4″ is blue (i−z = 0.6); nothing in LS DR10 within 3″ | probably spurious |
+| 1222747334853673600 | 16.36 | 2.0 / 89 | 12.52 | LS DR10 photometry contaminated by the primary | parallaxes differ by 2.9σ; doubtful |
 
 None of these is yet checked against SIMBAD, WDS or the El-Badry et al. (2021) wide-binary catalogue, because CDS was unreachable. A web search found nothing for the best candidate's primary (2000 position about 11:03:25.4 −09:51:10). The re-check is one command: `.venv/bin/python src/gaia_dr4_ucd.py external`.
 
