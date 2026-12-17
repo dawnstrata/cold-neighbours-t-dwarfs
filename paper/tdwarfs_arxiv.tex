@@ -1,0 +1,208 @@
+%% DRAFT for arXiv (astro-ph.SR). Not submitted. Status 2026-12-17.
+%% Every number is produced by code at github.com/dawnstrata/cold-neighbours-t-dwarfs.
+%% Red text marks numbers still being computed (SPHEREx spectral-type calibration).
+%% Compile: pdflatex, bibtex, pdflatex x2 (aastex701.cls and aasjournalv7.bst are in this folder).
+\documentclass[twocolumn]{aastex701}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\newcommand{\tbd}[1]{\textcolor{red}{#1}}
+\newcommand{\um}{\,$\mu$m}
+
+\shorttitle{Five new T dwarfs within 55 pc}
+\shortauthors{Walton}
+
+\begin{document}
+
+\title{Five New T Dwarfs within 55\,pc from CatWISE2020 Motions with Time-reversed Controls, Confirmed by SPHEREx Methane Absorption}
+
+\author[0000-0003-2659-644X]{Craig R.\ Walton}
+\affiliation{Trinity College, University of Cambridge, Trinity Street, Cambridge CB2 1TQ, UK}
+\affiliation{Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, UK}
+% The author email lives in email.tex, which is git-ignored so it is not published in the public repo.
+\IfFileExists{email.tex}{\input{email.tex}}{\email{address withheld in public draft}}
+
+\begin{abstract}
+I report five previously uncatalogued T dwarfs at photometric distances of 27--53\,pc. They were found in a search of CatWISE2020 for fast, red movers over the 34,089\,deg$^2$ at $|b|>10^\circ$. The search measures its own false-alarm rate with a time-reversed control and its completeness by blind recovery of known T and Y dwarfs. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, followed in WISE images over 2010--2024, and, for four of the five, recovered at an independent near-infrared epoch (UKIDSS 2008, VHS 2013, UHS 2013 and 2022). Forced photometry in 215--319 public SPHEREx exposures per object gives 0.75--5\um\ low-resolution spectra. All five show the methane absorption that defines the T class: the flux at 3.20--3.55\um\ is 0.09--0.29 of that at 3.90--4.20\um. With the same pipeline, the index is 0.97 for an L3.5 dwarf and $\approx0$ for a T7.3 dwarf. Calibrated on \tbd{34} known L5--Y1 dwarfs, the SPHEREx spectra give types of \tbd{T?--T?}, consistent with photometric types T3--T5. None of the five is in SIMBAD, the UltracoolSheet, SIMPLE, Gaia DR3 or DR4, or fifteen brown-dwarf discovery lists released in 2026. The work was carried out as an experimental, AI-driven public science effort; every step, including two corrections found during it, is public and reproducible.
+\end{abstract}
+
+\keywords{Brown dwarfs (185) --- T dwarfs (1679) --- Proper motions (1295) --- Solar neighborhood (1509) --- Spectrophotometry (1556)}
+
+\section{Introduction}
+
+The census of brown dwarfs near the Sun is far from complete beyond $\sim$20\,pc \citep{Kirkpatrick2021}. T dwarfs are faint in the optical and red in WISE $W1-W2$, and their proper motions are the most reliable way to separate them from distant galaxies and artefacts. CatWISE2020 \citep{Marocco2021} measures motions for $\sim$1.9 billion sources from 2010--2016 WISE and NEOWISE data, and citizen-science and machine searches of it continue to find new nearby dwarfs \citep{Schneider2026}.
+
+A motion catalogue on its own has a non-zero false-alarm rate: blends, diffraction spikes and noise can all mimic motion. Here I use a simple control. Each candidate is propagated back to the AllWISE epoch, and the same test is run at the position it would have had if it moved in the opposite direction. Real movers pass the forward test only; artefacts pass both equally. The control hit rate is a direct estimate of the false-alarm rate in the confirmed sample.
+
+Spectroscopic confirmation has usually required a near-infrared spectrograph. SPHEREx \citep{Dore2014}, which surveys the whole sky at 0.75--5\um\ with spectral resolving power $R\approx35$--130, now gives a public, motion-independent alternative. Its band covers the strong methane absorption at 1.6--1.8, 2.2--2.4 and 3.2--3.6\um\ that defines the T class \citep{Burgasser2006} and that appears at 3.3\um\ only from the latest L types \citep{Noll2000}. In this paper I use forced photometry on the SPHEREx DR1 spectral images to confirm the five candidates as T dwarfs.
+
+\section{Search}
+\label{sec:search}
+
+I streamed CatWISE2020 from IRSA in HEALPix tiles, storing only rows with $W1-W2>1$, total proper motion $>0.2''$\,yr$^{-1}$, motion S/N $>4$ and $W2$ S/N $>8$. After quality cuts (clean artefact flags, few blend components), 9,193 sources remain at $|b|>10^\circ$.
+
+\textit{Two-epoch confirmation.} Each source was propagated back to the AllWISE epoch \citep{Cutri2013} and required to have a counterpart there: similar $W2$, red colour ($W1-W2>0.8$), no upper-case artefact flags and a resolved position change. The same test at the time-reversed position measures false alarms. At high latitude, 378 sources are confirmed against 14 control hits, so about 4\% of the confirmed movers are expected to be chance coincidences. The selection recovers 167 of 220 known T and Y dwarfs in its target population blind (76\%).
+
+\textit{Novelty, first pass.} The 378 confirmed movers were matched to SIMBAD along their full tracks back to 1998, accepting any ultracool dwarf within $30''+20\mu$. They were also matched to 27 VizieR brown-dwarf and high-proper-motion discovery tables. 31 high-latitude movers were not in any of these; the UltracoolSheet v2.0 \citep{Best2025} was checked later (Section~\ref{sec:novelty}).
+
+\textit{NEOWISE refit.} For those 31, I refitted the motion from NEOWISE-R single-exposure detections, 2014--2024 \citep{Mainzer2014}. This extends the baseline by five years and is independent of the CatWISE fit beyond 2016. A source passes if its NEOWISE motion is $>3\sigma$ from zero and within $3\sigma$ of CatWISE. Eight of 31 pass, and none of the 14 control hits do. On 15 known T and Y dwarfs of similar $W2$, the test recovers 12. Of the eight, one is blended with a background Gaia star, and two turned out to be known: the T7.3 WISEA J204928.59$-$443143.9 \citep{Tinney2018}, which is absent from SIMBAD, and CWISE J193713.96$-$551440.0, found independently by Backyard Worlds \citep{Schneider2026}. That leaves five.
+
+The 23 movers that failed the NEOWISE test were also blinked (Section~\ref{sec:blinks}). None shows significant motion, so the NEOWISE test did not discard any real mover I could find.
+
+\section{Confirmation of motion}
+\label{sec:motion}
+
+\subsection{WISE blinks}
+\label{sec:blinks}
+
+I median-stacked $W2$ single-exposure frames from IRSA at each of 22 visits, 2010--2024, on a fixed north-up grid. In every blink the candidate is a single source moving along its CatWISE track.
+
+For a quantitative test, I measured per-visit centroids. A first version centred each centroid box on the predicted position without sky subtraction. That pulls the measured track toward the prediction, so its agreement with CatWISE was partly built in. The final version subtracts the median sky, starts every visit from the same fixed pixel and recentres three times on the light; it never uses the prediction. With it, every component of all five motions agrees with CatWISE within $2.2\sigma$. The centroids are biased low by 10--40\%, as for the known T7.3 (its $\mu_\delta$ comes out at $-423\pm53$ against $-593$\,mas\,yr$^{-1}$), so the test is conservative. With the same code, none of the 23 NEOWISE-failed movers moves at more than $5\sigma$.
+
+\subsection{Independent near-infrared epochs}
+
+Four of the five are detected in near-infrared surveys at their motion-propagated positions, at epochs and with instruments independent of WISE.
+\begin{itemize}
+\item UKIDSS LAS \citep{Lawrence2007} detects J1433$+$0928 in 2008.3, $0.03''$ from its propagated position, with an independent proper motion of $(-204,+29)$\,mas\,yr$^{-1}$ (CatWISE: $(-230,+13)$).
+\item VHS \citep{McMahon2013} detects J0923$-$1959 (2013.1) and J2012$-$0620 (2013.5) within $0.5''$.
+\item UHS \citep{Dye2018} detects J1716$+$3401 in $J$ in 2013.7 and in $K$ in 2022.4, $0.26''$ and $0.16''$ from its predicted positions, point-like both times.
+\end{itemize}
+J1047$+$8200, at $\delta=+82^\circ$, has no near-infrared survey coverage that I could reach. Its motion rests on CatWISE, NEOWISE and the blinks.
+
+\section{Novelty}
+\label{sec:novelty}
+
+Beyond the first-pass checks, I checked:
+\begin{itemize}
+\item the UltracoolSheet v2.0, which lists none of the five;
+\item the full SIMPLE archive database (3,632 sources, April 2026);
+\item coordinates parsed from the arXiv source files of thirteen brown-dwarf papers posted between April and December 2026, among them Backyard Worlds \citep[3,086 objects;][]{Schneider2026}, the SPHEREx T/Y search of \citet{CepedaArroita2026}, Euclid DR1 and LSST searches;
+\item two candidate lists released on Zenodo in the week of writing: a catalogue-free SPHEREx ultracool-dwarf search and six Euclid DR1 plus CatWISE candidates.
+\end{itemize}
+None contains any of the five. The positive controls are recovered: SIMPLE and the UltracoolSheet contain the T7.3, and Backyard Worlds and the SPHEREx library contain J1937$-$5514. Gaia DR3 \citep{Gaia2023} and Gaia DR4 have no source within $7''$ of any of the five, as expected for T dwarfs, and DR3 shows no co-moving star within $10^4$\,au. An all-VizieR cone search could not be completed and is in any case weak, because it also misses the known T7.3.
+
+\section{Photometry, types and distances}
+\label{sec:phot}
+
+Table~\ref{tab:five} lists the five. Near-infrared magnitudes (Vega) are from VHS, UKIDSS LAS and UHS. Optical (AB) magnitudes are from the Legacy Surveys \citep{Dey2019} and Pan-STARRS1 \citep{Chambers2016}. All five are red dropouts: J0923$-$1959 and J1433$+$0928 have $i-z=3.5$ and $\approx3.8$, and J2012$-$0620 is absent in Pan-STARRS1 $i$, faint in $z$ and detected in $y$. Figure~\ref{fig:cutouts} shows Legacy Surveys images.
+
+Photometric types come from $W1-W2$ and, where available, $J-K$, calibrated on UltracoolSheet field dwarfs. Distances use the median $M_{W2}$ of UltracoolSheet dwarfs with parallaxes within $\pm1$ subtype, with the range from its scatter. The CatWISE parallaxes ($\sigma\approx60$--90\,mas) are consistent with, but do not constrain, the expected 19--37\,mas. Tangential velocities are 31--69\,km\,s$^{-1}$, typical of the thin disk.
+
+Two objects have photometric caveats. J2012$-$0620 is $7''$ from a $G=20.6$ star, which may explain its extended VHS profile and red $J-K_s=0.70$. J1716$+$3401 has $J-W2=1.48$, bluer than the other four (1.9--2.6) and than the known early T J1937$-$5514 (2.07); its $J$ and $W2$ are from different epochs.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_cutouts.png}
+\caption{Legacy Surveys DR10 colour images of the five T dwarfs, centred on their predicted positions (J2012$-$0620, which lacks DR10 $z$ coverage, is shown in Pan-STARRS1 in the repository). Each is a compact, very red point source.\label{fig:cutouts}}
+\end{figure*}
+
+\begin{deluxetable*}{lccccccl}
+\tablecaption{The five T dwarfs\label{tab:five}}
+\tablehead{\colhead{Name (CWISE)} & \colhead{$W2$} & \colhead{$W1-W2$} & \colhead{$J$} & \colhead{$\mu_{\alpha*},\mu_\delta$ CatWISE} & \colhead{$\mu_{\alpha*},\mu_\delta$ NEOWISE} & \colhead{$d_{\rm phot}$} & \colhead{Other epoch} \\
+\colhead{} & \colhead{(mag)} & \colhead{(mag)} & \colhead{(mag)} & \colhead{(mas\,yr$^{-1}$)} & \colhead{(mas\,yr$^{-1}$)} & \colhead{(pc)} & \colhead{}}
+\startdata
+J092328.77$-$195927.1 & 14.80 & 1.38 & 17.05 & $-174,+170$ & $-138,+170$ & 27 (22--35) & VHS 2013.1 \\
+J143327.65$+$092806.9 & 14.84 & 1.11 & 16.78 & $-230,+13$ & $-195,+26$ & 38 (28--47) & UKIDSS 2008.3 \\
+J104731.52$+$820036.8 & 15.44 & 1.26 & \nodata & $-177,-147$ & $-204,-196$ & 40 (33--55) & \nodata \\
+J201201.07$-$062036.6 & 15.23 & 1.37 & 17.87 & $-134,-264$ & $-108,-301$ & 46 (36--56) & VHS 2013.5 \\
+J171615.68$+$340159.2 & 15.54 & 1.09 & 17.02 & $-94,+258$ & $-144,+284$ & 53 (39--64) & UHS 2013.7, 2022.4 \\
+\enddata
+\tablecomments{Typical motion errors are 20--35 (CatWISE) and 20--85 (NEOWISE) mas\,yr$^{-1}$. $J$ is from VHS, UKIDSS LAS or UHS (Vega). Distances are photometric (Section~\ref{sec:phot}).}
+\end{deluxetable*}
+
+\section{SPHEREx spectrophotometry}
+\label{sec:spherex}
+
+\subsection{Method}
+
+SPHEREx images the sky through linear variable filters, so each exposure samples a different wavelength at a given position. Over its first year, a source is observed at several hundred wavelengths between 0.75 and 5\um. I queried the IRSA ObsCore table for every DR1 spectral image \citep{IRSA678} whose footprint contains each object (215--453 exposures per object). For each exposure I streamed a $\sim90''$ cutout with its variance, flag, empirical PSF and wavelength extensions.
+
+The steps for each exposure were:
+\begin{enumerate}
+\item Propagate the CatWISE position to the exposure epoch.
+\item Convert it to pixel coordinates.
+\item Fit the empirical PSF for that detector zone, shifted to the sub-pixel position, plus a constant background over a $7\times7$-pixel ($43''$) box, weighted by inverse variance.
+\item Mask pixels whose flags mark bad data (overflow, non-functional, hot or cold, non-linear, persistence, outlier, streak, bloom and snowball).
+\item Keep the exposure only if at least eight of the nine central pixels are good.
+\end{enumerate}
+The informational flag that marks pixels on catalogued sources must not be masked, since it is set on nearly every pixel near a star. Each exposure's central wavelength and bandwidth come from its wavelength lookup table, evaluated at the source's detector pixel. Nothing larger than the cutouts is downloaded, and nothing is stored but the photometry.
+
+Two checks validate the flux scale. For J0923$-$1959, the inverse-variance mean at 1.20--1.32\um\ is $243\pm10\,\mu$Jy, matching VHS $J=17.05$ ($\approx240\,\mu$Jy). For the L3.5 dwarf 2MASS J00361617$+$1821104 ($J=12.47$), it is $16{,}500\,\mu$Jy, against $\approx16{,}400\,\mu$Jy expected. The control's input position matters: a sign error in its declination motion, about one SPHEREx pixel at the 2025 epoch, first gave a flux twelve times too low.
+
+\subsection{Methane indices}
+
+I define two indices from inverse-variance means of the per-exposure fluxes in wavelength windows:
+\begin{align}
+\mathrm{CH_4^{3.3}} &= F_\nu(3.20\text{--}3.55\,\mu\mathrm{m}) / F_\nu(3.90\text{--}4.20\,\mu\mathrm{m}),\\
+\mathrm{CH_4^{H}} &= F_\nu(1.62\text{--}1.75\,\mu\mathrm{m}) / F_\nu(1.52\text{--}1.60\,\mu\mathrm{m}).
+\end{align}
+The first compares the methane fundamental band with the 4\um\ flux peak; the second compares the red side of the $H$ band, cut by the methane overtone, with its blue side. Neither depends on the absolute calibration. A neighbouring source inside the fitting box can add flux at all wavelengths, which fills an absorption band in; it cannot create one.
+
+\subsection{Results}
+
+Figure~\ref{fig:spherex} shows the binned spectra and Table~\ref{tab:spherex} the indices. All five show the T-dwarf spectral shape:
+\begin{itemize}
+\item a $J$ peak at 1.27\um;
+\item water absorption at 1.4\um;
+\item a peaked $H$ band cut on its red side by methane;
+\item a suppressed $K$ band;
+\item almost no flux at 3.3\um;
+\item a strong peak at 4\um.
+\end{itemize}
+Their $\mathrm{CH_4^{3.3}}$ indices are 0.09--0.29, against 0.97 for the L3.5 control, 0.14 for the known early T J1937$-$5514 and $\approx0$ for the T7.3 J2049$-$4431. For J0923$-$1959 the methane band is detected at $\approx60\sigma$, and for the faintest, J1047$+$8200, at $\approx14\sigma$. J1716$+$3401 has the noisiest spectrum, with few good exposures at 1.3--1.6\um, but its 3.3\um\ index is still $\approx24\sigma$ below the L3.5 value.
+
+\tbd{Calibration (Figure~\ref{fig:calib}).} \tbd{I ran the same pipeline on 34 UltracoolSheet dwarfs with near-infrared types L5--Y1 at $|b|>15^\circ$, two per subtype. The indices vary monotonically with type through the T sequence: [result]. Inverting the relation gives SPHEREx types of [J0923: T?; J1433: T?; J1047: T?; J2012: T?; J1716: T?], with uncertainties of $\pm$? subtypes.}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_spherex.png}
+\caption{SPHEREx DR1 spectrophotometry, binned in 0.06\um\ windows and normalised at 4.0--4.6\um. Left column, top three (grey): controls, namely the L3.5 2MASS J0036$+$1821, with no methane, and the known T dwarfs J1937$-$5514 and J2049$-$4431. Black: the five new T dwarfs. Shaded bands mark methane absorption.\label{fig:spherex}}
+\end{figure*}
+
+\begin{deluxetable}{lcccc}
+\tablecaption{SPHEREx methane indices\label{tab:spherex}}
+\tablehead{\colhead{Object} & \colhead{$N_{\rm exp}$} & \colhead{$\mathrm{CH_4^{3.3}}$} & \colhead{$\mathrm{CH_4^{H}}$} & \colhead{Type}}
+\startdata
+J0923$-$1959 & 273 & $0.086\pm0.015$ & $0.68\pm0.07$ & \tbd{T?} \\
+J1433$+$0928 & 261 & $0.293\pm0.018$ & $0.64\pm0.05$ & \tbd{T?} \\
+J1047$+$8200 & 215 & $0.19\pm0.06$ & \nodata & \tbd{T?} \\
+J2012$-$0620 & 319 & $0.12\pm0.04$ & $0.64\pm0.10$ & \tbd{T?} \\
+J1716$+$3401 & 222 & $0.14\pm0.04$ & \nodata & \tbd{T?} \\
+\hline
+J1937$-$5514 (T4) & 259 & $0.14\pm0.02$ & $0.78\pm0.08$ & \\
+J2049$-$4431 (T7.3) & 246 & $-0.10\pm0.04$ & $0.15\pm0.09$ & \\
+2MASS J0036$+$1821 (L3.5) & 251 & $0.970\pm0.004$ & $1.165\pm0.005$ & \\
+\enddata
+\tablecomments{Types are from the index--type relation of Section~\ref{sec:spherex}. Missing $\mathrm{CH_4^H}$ values had fewer than three good exposures in a window.}
+\end{deluxetable}
+
+\section{Discussion}
+
+The SPHEREx data turn five motion-selected candidates into T dwarfs without a dedicated spectrograph. The test is independent of the motion selection: it uses no WISE data, and it measures a spectral feature, not a colour. The same pipeline could be run on every motion-confirmed CatWISE mover.
+
+The work also illustrates two traps that a reproducible pipeline caught and that a one-off analysis might not have.
+\begin{itemize}
+\item An early version reported the T7.3 J2049$-$4431 as a new T8--Y0 candidate. It is absent from SIMBAD and the VizieR tables I first checked, but present in the UltracoolSheet. Every novelty check now uses the UltracoolSheet and known dwarfs as positive controls.
+\item The first blink centroid measured motion in a box that followed the prediction. Its agreement with CatWISE was partly built in. Rerunning the 23 NEOWISE-failed movers exposed this: the old code reported nine of them as ``moving'', including a spurious 5.6$''$\,yr$^{-1}$ object, while the corrected code finds none.
+\end{itemize}
+
+Near-infrared spectra would fix the subtypes more precisely. J0923$-$1959 ($J\approx17$) is the natural first target.
+
+\section{Conclusions}
+
+I find five new T dwarfs at 27--53\,pc in CatWISE2020. Their motions are confirmed with time-reversed controls, NEOWISE refits, WISE blinks and independent near-infrared epochs. Their methane absorption is confirmed with public SPHEREx spectrophotometry. All code, intermediate tables and figures are public.
+
+\begin{acknowledgments}
+This paper is an output of an experimental, AI-driven public science effort in astronomy. The search, analysis and drafting were carried out with Claude Code (Anthropic) using the model Claude Opus 5.5. The author directed the work, reviewed the results and takes responsibility for the content. \textit{Funding.} I am funded by a Junior Research Fellowship from Trinity College, Cambridge.
+
+This publication makes use of data products from the Wide-field Infrared Survey Explorer and NEOWISE, which are joint projects of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by NASA. It uses data from SPHEREx, a NASA mission led by the California Institute of Technology. It uses data from the ESA mission Gaia, processed by the Gaia DPAC, and observations from ESO telescopes under programme 179.A-2010 (VHS). It uses UKIDSS and UHS data and the SIMBAD and VizieR services at CDS, Strasbourg.
+\end{acknowledgments}
+
+\facilities{WISE, NEOWISE, SPHEREx, Gaia, VISTA, UKIRT, PS1, Blanco, Mayall, Bok}
+
+\software{Astropy, NumPy, SciPy, Matplotlib, Requests}
+
+\section*{Data availability}
+I used CatWISE2020 \citep{IRSA551}, AllWISE \citep{IRSA1}, NEOWISE-R sources and images \citep{IRSA144,IRSA147}, WISE All-Sky images \citep{IRSA152}, Gaia DR3 \citep{IRSA544} and SPHEREx DR1 spectral images \citep{IRSA678} from IRSA; Pan-STARRS1 DR2 \citep{PS1DR2} from MAST; VHS from ESO; UHS from WFAU; UKIDSS and Legacy Surveys from the NOIRLab Astro Data Lab; Gaia DR4 from the ESA archive; the UltracoolSheet from Zenodo; and SIMPLE. Code, every intermediate table and the WISE blinks are at \url{https://github.com/dawnstrata/cold-neighbours-t-dwarfs}.
+
+\bibliography{refs}{}
+\bibliographystyle{aasjournalv7}
+
+\end{document}
