@@ -75,8 +75,88 @@ def run(i0=0, i1=None):
 def index():
     L = list(csv.DictReader(open(LIST)))
     names = [tag(c) for c in L if os.path.exists(os.path.join(S.OUT, tag(c) + '.csv'))]
-    S.indices(names)
-    os.replace(os.path.join(S.OUT, 'indices.csv'), os.path.join(S.OUT, 'calib_indices.csv'))
+    S.indices(names, 'calib_indices.csv')
+
+
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Index-spectral type relation and types for the targets
+# ---------------------------------------------------------------------------------------------------------------
+GRID = np.arange(14.0, 31.01, 0.1)          # sptnum: 15 = L5, 20 = T0, 30 = Y0
+DEG = 3
+
+
+def calib_table():
+    """Calibrator sptnum, indices and errors, from calib_list.csv and calib_indices.csv."""
+    L = {tag(c): float(c['sptnum']) for c in csv.DictReader(open(LIST))}
+    T = []
+    for r in csv.DictReader(open(os.path.join(S.OUT, 'calib_indices.csv'))):
+        if r['name'] in L and r['CH4_3p3'] not in ('', 'nan'):
+            T.append(dict(name=r['name'], spt=L[r['name']], **{k: float(r[k]) for k in
+                                                                ('CH4_3p3', 'eCH4_3p3', 'CH4_H', 'eCH4_H')}))
+    return T
+
+
+def relation(T, key):
+    """Cubic fit of index vs sptnum, weighted, and the rms scatter about it (in index units)."""
+    x = np.array([t['spt'] for t in T]); y = np.array([t[key] for t in T]); e = np.array([t['e' + key] for t in T])
+    ok = np.isfinite(y) & np.isfinite(e)
+    c = np.polyfit(x[ok], y[ok], DEG)
+    res = y[ok] - np.polyval(c, x[ok])
+    scat = np.sqrt(max(np.mean(res ** 2) - np.mean(e[ok] ** 2), 0.0))
+    return c, scat
+
+
+def spt_of(obs, T=None, leave_out=None):
+    """Posterior over GRID from both indices; obs has CH4_3p3, eCH4_3p3, CH4_H, eCH4_H (NaN allowed)."""
+    T = T or calib_table()
+    if leave_out:
+        T = [t for t in T if t['name'] != leave_out]
+    lnp = np.zeros_like(GRID)
+    for key in ('CH4_3p3', 'CH4_H'):
+        v, e = obs.get(key, np.nan), obs.get('e' + key, np.nan)
+        if not (np.isfinite(v) and np.isfinite(e)):
+            continue
+        c, scat = relation(T, key)
+        lnp += -0.5 * (v - np.polyval(c, GRID)) ** 2 / (e ** 2 + scat ** 2)
+    p = np.exp(lnp - lnp.max()); p /= p.sum()
+    cdf = np.cumsum(p)
+    return GRID[np.argmax(p)], GRID[np.searchsorted(cdf, 0.16)], GRID[np.searchsorted(cdf, 0.84)]
+
+
+def sptname(x):
+    x = round(x * 2) / 2
+    letter, base = ('L', 10) if x < 20 else (('T', 20) if x < 30 else ('Y', 30))
+    v = x - base
+    return f"{letter}{v:.1f}".replace('.0', '')
+
+
+def types():
+    """Leave-one-out check on the calibrators, then types for the targets; writes spherex_types.csv."""
+    T = calib_table()
+    loo = []
+    for t in T:
+        best, lo, hi = spt_of(t, T, leave_out=t['name'])
+        loo.append(best - t['spt'])
+    loo = np.array(loo)
+    print(f'{len(T)} calibrators; leave-one-out offset {np.mean(loo):+.2f}, rms {np.sqrt(np.mean(loo ** 2)):.2f} subtypes')
+    for key in ('CH4_3p3', 'CH4_H'):
+        c, scat = relation(T, key)
+        print(key, 'cubic', np.round(c, 5), 'intrinsic scatter', round(scat, 3))
+    rows = []
+    for r in csv.DictReader(open(os.path.join(S.OUT, 'indices.csv'))):
+        obs = {k: float(r[k]) if r[k] not in ('', 'nan') else np.nan for k in ('CH4_3p3', 'eCH4_3p3', 'CH4_H', 'eCH4_H')}
+        best, lo, hi = spt_of(obs, T)
+        rows.append(dict(name=r['name'], sptnum=round(best, 1), lo=round(lo, 1), hi=round(hi, 1),
+                         spt=sptname(best), range=f'{sptname(lo)}-{sptname(hi)}'))
+        print(rows[-1])
+    with open(os.path.join(S.OUT, 'spherex_types.csv'), 'w', newline='') as fh:
+        w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
+    with open(os.path.join(S.OUT, 'calib_loo.csv'), 'w', newline='') as fh:
+        w = csv.writer(fh); w.writerow(['name', 'spt', 'loo_offset'])
+        for t, d in zip(T, loo):
+            w.writerow([t['name'], t['spt'], round(d, 2)])
 
 
 if __name__ == '__main__':
@@ -87,3 +167,5 @@ if __name__ == '__main__':
         run(*(int(x) for x in a[1:]))
     elif a[0] == 'index':
         index()
+    elif a[0] == 'types':
+        types()

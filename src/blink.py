@@ -12,7 +12,7 @@ Usage: python src/blink.py J092328.77-195927.1 [...]
        python src/blink.py --fit results/highlat/followup/blink_centroids.csv   # motions vs CatWISE
 Environment: CNS_BLINK_DIR (default docs/blinks), CNS_BLINK_CSV (default results/highlat/followup/blink_centroids.csv).
 """
-import csv, gzip, io, os, sys, warnings
+import csv, gzip, io, os, sys, time, warnings
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, requests
 from astropy.io import fits
@@ -73,7 +73,9 @@ def resample(hdu, ra, de):
 
 
 def main(names):
-    cand = {r['source_name']: r for r in csv.DictReader(open(os.path.join(H, 'results/highlat/candidates.csv')))}
+    cand = {}
+    for f in ('results/candidates.csv', 'results/highlat/candidates.csv'):   # plane, then high latitude
+        cand.update({r['source_name']: r for r in csv.DictReader(open(os.path.join(H, f)))})
     os.makedirs(os.path.join(H, BDIR), exist_ok=True)
     rows = []
     for name in names:
@@ -81,7 +83,15 @@ def main(names):
         ra, de = float(c['ra_pm']), float(c['dec_pm'])
         pa, pd = 1000 * float(c['pmra']), 1000 * float(c['pmdec'])   # CatWISE gives arcsec/yr; mas/yr here
         t0 = 2015.4                                                 # ra_pm/dec_pm are at MJD 57170
-        fr = sorted(frames(ra, de), key=lambda x: float(x['mjd_obs']))
+        fr = None
+        for k in range(4):                                          # IRSA has transient connect timeouts
+            try:
+                fr = sorted(frames(ra, de), key=lambda x: float(x['mjd_obs']))
+                break
+            except Exception as e:                                  # noqa: BLE001
+                print('frames retry', name, k, repr(e)[:80], flush=True); time.sleep(60 * (k + 1))
+        if fr is None:
+            print('SKIP', name, '(frame search failed)', flush=True); continue
         visits, cur = [], []
         for x in fr:
             if cur and float(x['mjd_obs']) - float(cur[-1]['mjd_obs']) > 30:

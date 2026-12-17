@@ -82,7 +82,42 @@ def spherex():
 
 
 def calib():
-    raise SystemExit('calib figure: see spherex_calib.py once calibrators are done')
+    """Methane indices of UltracoolSheet L5-T8 calibrators against spectral type, with the cubic relations,
+    the controls and the five (placed at their SPHEREx types from spherex_types.csv)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import spherex_calib as C
+    T = C.calib_table()
+    idx = {r['name']: r for r in csv.DictReader(open(os.path.join(SPX, 'indices.csv')))}
+    typ = {r['name']: r for r in csv.DictReader(open(os.path.join(SPX, 'spherex_types.csv')))}
+    ctrl = {'L3.5ctrl_2M0036': ('L3.5 control', 13.5), 'J1937_T2ctrl': ('J1937 (T4, BYW)', 24.0),
+            'J2049_T7ctrl': ('J2049 (T7.3)', 27.3)}
+    cols = dict(J0923='C3', J1433='C0', J1047='C2', J2012='C1', J1716='C4')
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.2), dpi=200, sharex=True)
+    for ax, key, lab in zip(axs, ('CH4_3p3', 'CH4_H'),
+                            (r'CH4$_{3.3}$ = F(3.20$-$3.55)/F(3.90$-$4.20)', r'CH4$_H$ = F(1.62$-$1.75)/F(1.52$-$1.60)')):
+        x = np.array([t['spt'] for t in T]); y = np.array([t[key] for t in T]); e = np.array([t['e' + key] for t in T])
+        ax.errorbar(x, y, e, fmt='o', ms=3.5, color='0.35', mfc='white', lw=0.8, label='UCS calibrators', zorder=3)
+        c, scat = C.relation(T, key)
+        g = np.linspace(x.min(), x.max(), 200)
+        ax.plot(g, np.polyval(c, g), color='0.2', lw=1)
+        ax.fill_between(g, np.polyval(c, g) - scat, np.polyval(c, g) + scat, color='0.85', lw=0, zorder=0)
+        for n, (cl, sp) in ctrl.items():
+            if n in idx and idx[n][key] not in ('', 'nan'):
+                ax.errorbar(sp, float(idx[n][key]), float(idx[n]['e' + key]), fmt='s', ms=4, color='k', mfc='k', zorder=4)
+                ax.annotate(cl, (sp, float(idx[n][key])), xytext=(4, 4), textcoords='offset points', fontsize=6)
+        for n, col in cols.items():
+            if n in idx and idx[n][key] not in ('', 'nan') and n in typ:
+                sp, lo, hi = (float(typ[n][k]) for k in ('sptnum', 'lo', 'hi'))
+                ax.errorbar(sp, float(idx[n][key]), yerr=float(idx[n]['e' + key]),
+                            xerr=[[sp - lo], [hi - sp]], fmt='*', ms=9, color=col, zorder=5,
+                            label=n if key == 'CH4_3p3' else None)
+        ax.set_ylabel(lab, fontsize=8)
+        ticks = [14, 16, 18, 20, 22, 24, 26, 28]
+        ax.set_xticks(ticks); ax.set_xticklabels([C.sptname(t) for t in ticks], fontsize=7)
+        ax.tick_params(labelsize=7); ax.set_xlabel('spectral type (near-infrared)', fontsize=8)
+    axs[0].legend(fontsize=6, loc='upper right', ncol=2, frameon=False)
+    fig.tight_layout()
+    fig.savefig(os.path.join(PAPER, 'fig_calib.png')); print('wrote paper/fig_calib.png')
 
 
 if __name__ == '__main__':

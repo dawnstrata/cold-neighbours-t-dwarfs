@@ -156,7 +156,7 @@ def wmean(l, f, e, lo, hi):
     return (f[k] * w).sum() / w.sum(), w.sum() ** -0.5
 
 
-def indices(names):
+def indices(names, out='indices.csv'):
     """Methane indices from the per-exposure photometry (inverse-variance means in wavelength windows):
          CH4_3.3 = F(3.20-3.55) / F(3.90-4.20)   -- CH4 fundamental vs the 4 um peak; ~0.1 for T dwarfs
          CH4_H   = F(1.62-1.75) / F(1.52-1.60)   -- CH4 overtone on the red side of the H peak; <1 for T dwarfs
@@ -172,14 +172,14 @@ def indices(names):
         for nm, (lo, hi) in dict(F_J=(1.20, 1.32), F_H=(1.52, 1.60), F_K=(2.05, 2.15), F_4um=(3.90, 4.20)).items():
             out[nm + '_uJy'], out['e' + nm] = (round(v, 1) for v in wmean(l, f, e, lo, hi))
         rows.append(out); print(out)
-    with open(os.path.join(OUT, 'indices.csv'), 'w', newline='') as fh:
+    with open(os.path.join(OUT, out), 'w', newline='') as fh:
         w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(rows)
 
 
 if __name__ == '__main__' and sys.argv[1:2] == ['plot']:
     plot(sys.argv[2:])
 elif __name__ == '__main__' and sys.argv[1:2] == ['index']:
-    indices(sys.argv[2:])
+    indices(sys.argv[2:], os.environ.get('CNS_INDEX_OUT', 'indices.csv'))
 elif __name__ == '__main__':
     a = sys.argv[1:]
     run(a[0], float(a[1]), float(a[2]), float(a[3]), float(a[4]), float(a[5]) if len(a) > 5 else 2015.4)
