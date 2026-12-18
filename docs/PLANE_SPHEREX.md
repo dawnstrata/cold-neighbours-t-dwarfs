@@ -1,0 +1,30 @@
+# SPHEREx and corrected blinks for the 10 plane candidates (2026-12-18)
+
+The ten two-epoch-confirmed plane movers (README, *Plane candidates*) went through two tests:
+
+- **Corrected blinks:** WISE/NEOWISE 2010–2024, sky-subtracted, centroid unbiased (`src/blink.py`).
+- **SPHEREx DR1 forced photometry:** the same method as for the five (`src/spherex_sed.py`). Static-position runs act as controls for the three fastest movers.
+
+Results are in [`results/followup_plane_blink_centroids_motion.csv`](../results/followup_plane_blink_centroids_motion.csv) and [`results/highlat/followup/spherex/plane_indices.csv`](../results/highlat/followup/spherex/plane_indices.csv). The types come from the provisional calibrator relation in `src/spherex_calib.py`.
+
+| candidate | blink motion vs CatWISE | CH4_3.3 | CH4_H | SPHEREx 4 µm vs W2 | verdict |
+|---|---|---|---|---|---|
+| **J065640.37−140647.3** | 194±41, 34±48 mas/yr vs 247, 20 (agrees; 4.7σ in RA) | 0.18±0.03 | **0.49±0.08** | 268 µJy vs 135 (blended) | **T-dwarf candidate, ≈T4.5** |
+| J073557.42−240443.9 | no motion | 0.31 | 1.28±0.14 | 2815 vs 780 (bright neighbour dominates) | not a T dwarf; probably a blend |
+| J195901.12+290127.4 | moves, disagrees | ≈0 | 0.87 | 2695 vs ≈1000 | YSO: 3 µm absorption (ice), beside a submm clump |
+| J204655.63+301322.5, J045552.61+514024.0 | no motion | 0.9–1.1 (static runs noisy) | ≈1.0 | negative or noisy | no methane; artefacts |
+| other five | no motion | noisy or ≈1 | ≈1 | low S/N | nothing |
+
+## CWISE J065640.37−140647.3: a sixth T-dwarf candidate (Galactic latitude −5.3°)
+
+- **CatWISE:** W2 = 15.26, W1−W2 = 1.09, μ = 0.25″/yr at 8σ. AllWISE confirms the motion; the time-reversed control is clean.
+- **VHS:** a counterpart 0.45″ from the CatWISE position at epoch 2014.64, J = 17.65, Ks = 17.30. J−Ks = 0.35 is a T-dwarf colour and J−W2 = 2.39. A second, red source (J = 18.76, J−Ks = 1.0, classed as a galaxy) lies 1.6″ away.
+- **Pan-STARRS1:** y-only (y = 19.9; z not detected), the usual signature of a T dwarf. The README earlier listed this as "y-only object on track" without making the connection.
+- **SPHEREx:**
+  - The J flux, 131 ± 12 µJy, matches VHS J = 17.65 (about 140 µJy).
+  - H-band methane gives CH4_H = 0.49 ± 0.08, about T4.5 (T4–T5). A galaxy blend cannot produce H-band methane absorption.
+  - The 3.2–4.2 µm fluxes are about twice what W2 implies, so the 1.6″ neighbour contaminates them. CH4_3.3 = 0.18 ± 0.03 may therefore be biased low; the CH4_H index is the robust one.
+- **Distance:** at T4.5, W2 gives about 32 pc and J about 41 pc, so roughly 35 pc. That makes v_tan ≈ 40 km/s.
+- **Weak point: motion.** The NEOWISE single-exposure refit finds no significant motion. The corrected blinks give 4.7σ, consistent with CatWISE. At |b| = 5° and W2 = 15.3 the confirmation is marginal.
+- **Novelty:** not in the UltracoolSheet within 2′, and not in the 27 discovery tables `src/bd_lists.py` searched earlier. SIMBAD is not yet re-checked (CDS was down).
+- **Next:** a second VHS or UKIDSS epoch, or a deeper image, to measure the motion; then a near-infrared spectrum.
