@@ -17,7 +17,7 @@ J0923−1959, J1433+0928, J1047+8200, J2012−0620 and J1716+3401. Two knowns ar
 
 | CatWISE name | W2 | SPHEREx type | d (pc) | motion evidence | status | in arXiv draft | next step | details |
 |---|---|---|---|---|---|---|---|---|
-| J084029.97−031345.3 | 15.17 | T6 (T5.5–T6.5) | 25–35 | PS1 epochs + VHS + CatWISE, 13σ | **strong** | yes | NIR spectrum, parallax | `docs/NEOWISE_FAIL_SPHEREX.md` |
+| ~~J084029.97−031345.3~~ | 15.17 | T6 (T5.5–T6.5) | 25–35 | PS1 epochs + VHS + CatWISE, 13σ | **not new**: Cepeda-Arroita & Rebolo 2026 (arXiv:2611.37777), T6; our independent recovery | yes, as a recovery | NIR spectrum, parallax | `docs/NEOWISE_FAIL_SPHEREX.md` |
 | J064010.34−570748.9 | 14.27 | T1 (T0.5–T1.5) | 25–34 | NEOWISE 44σ, blink | **strong** | yes | NIR spectrum (bright: W2 14.3) | `docs/WIDE_SEARCH.md` |
 | J090730.05−055051.8 | 14.86 | T2 (T1–T2.5) | 35–46 | AllWISE, NEOWISE, blink | **strong** | yes | NIR spectrum (VHS J 17.4) | `docs/WIDE_SEARCH.md` |
 | J022721.69+134149.2 | 15.08 | T2 (T1–T2.5) | 35–46 | AllWISE, NEOWISE, blink | **strong** | yes | NIR spectrum; no NIR survey photometry yet | `docs/WIDE_SEARCH.md` |
@@ -31,15 +31,15 @@ J0923−1959, J1433+0928, J1047+8200, J2012−0620 and J1716+3401. Two knowns ar
 
 | DR4 source_id | M_G | sep | primary | status | next step |
 |---|---|---|---|---|---|
-| 3758803305552601344 | 18.84 | 4.8″ / 121 au | LP 671-61 | **best new candidate**, about L4–L6 at 24 pc | spectrum |
-| 828682333108939008 | 17.48 | 4.0″ / 189 au | G = 17.1 star | candidate, M9–L0 | spectrum |
+| 3758803305552601344 | 18.84 | 4.8″ / 121 au | LP 671-61 | **not new**: posted to Skydex 2026-12-11 by R. Atkinson (skydex.org/gaia-dr4-wide-ultracool-companions), L4; our independent recovery | — |
+| 828682333108939008 | 17.48 | 4.0″ / 189 au | G = 17.1 star | **not new**: same Skydex entry (Atkinson); our independent recovery | — |
 | 2359790173568843136 | 16.83 | 1.9″ / 80 au | G = 13.5 star | candidate, late M (LS DR10 resolves it) | spectrum |
 | 4372709335096842624 | 18.26 | 1.4″ / 39 au | G = 14.3 star | possible, no independent detection | high-resolution imaging |
 | 2139666708740842880, 1222747334853673600 | — | — | — | doubtful (probably spurious or parallax mismatch) | — |
 
 1557363701402361344 is excluded: it is the known L2 2MASS J13033016+5127535.
 
-**Singles with first parallaxes in DR4:** 15 late-M/early-L dwarfs at 34–49 pc that have no entry in SIMBAD or the Gaia-era UCD catalogues. The list is `results/gaia_dr4/new_dr4_parallax_ucds.csv`, minus 1557363701402361344 (known L2) and 2142538358236028160 (it already had a DR3 parallax). Status: candidate, as a group. Written up together with the companions as a short-note draft (not submitted): `paper/gaia_dr4_note/gaia_dr4_note.tex`.
+**Singles with first parallaxes in DR4:** 15 late-M/early-L dwarfs at 34–49 pc that have no entry in SIMBAD or the Gaia-era UCD catalogues. **8 have no prior report**: 5 are in Backyard Worlds 2026 (arXiv 2604.01323; 4 also in arXiv 2604.22012), J1431+7429 leads skydex.org/catwise-ultracool-ml-candidates (Atkinson, 2026-12-10) and 828682333108939008 is in the Skydex companions entry above. See `results/novelty/arxiv2026_sweep_gaia_dr4.csv` and `results/novelty/skydex_xmatch_2026-12-18.txt`. The list is `results/gaia_dr4/new_dr4_parallax_ucds.csv`, minus 1557363701402361344 (known L2) and 2142538358236028160 (it already had a DR3 parallax). Status: candidate, as a group. Written up together with the companions as a short-note draft (not submitted): `paper/gaia_dr4_note/gaia_dr4_note.tex`.
 
 ## C. Pending searches, which may add entries
 
@@ -55,3 +55,6 @@ J0923−1959, J1433+0928, J1047+8200, J2012−0620 and J1716+3401. Two knowns ar
 
 - 2026-12-18: ledger created. Section A rows 1–6 added to the arXiv draft (Table "T-dwarf and L/T-transition candidates").
 - 2026-12-18: Section B written up as an RNAAS-style draft, `paper/gaia_dr4_note/` (4 companions, 15 singles); WDS and El-Badry checks done.
+- 2026-12-18: before submitting to Skydex, ran the arXiv-table sweep and a Skydex cross-match on every entry. J0840 is published (Cepeda-Arroita & Rebolo 2026); 7 of the 19 DR4 objects have prior reports. Ledger, arXiv draft and DR4 note corrected.
+
+**Rule from now on:** before an object is called new anywhere, run `src/wide_followup.py arxiv` on it and the Skydex cross-match, as well as SIMBAD/VizieR/UltracoolSheet.

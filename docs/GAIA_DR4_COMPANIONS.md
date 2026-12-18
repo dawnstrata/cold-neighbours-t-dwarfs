@@ -2,6 +2,11 @@
 
 *Search run 2026-12-17/18. Status: work in progress. CDS (SIMBAD, VizieR) was down all night; SIMBAD was checked through the CfA mirror at 06:50 GMT on 2026-12-18 (`src/simbad_pending.py` → `results/simbad_pending.csv`). The wide-binary catalogue and WDS checks were done on 2026-12-18. Short-note draft: `paper/gaia_dr4_note/`.*
 
+> **Correction 2026-12-18 (prior reports found before a Skydex submission).**
+> - The companions **3758803305552601344** (the "best new candidate" below, 4.8″ from LP 671-61) and **828682333108939008** were posted to Skydex on 2026-12-11 by R. Atkinson (skydex.org/gaia-dr4-wide-ultracool-companions; the ID appears there float-rounded as …601088). Our search recovered them independently. New pairs: **4372709335096842624** and **2359790173568843136** only.
+> - Of the 15 singles, 5 are in Backyard Worlds 2026 (arXiv 2604.01323): 5766914646323530112, 3173635451950231680, 4344349867898744576, 1210349138660047360 and 1635366526607567232. The first four are also in the SPHEREx UCD library (arXiv 2604.22012). 1700007536760882432 (CWISE J143102.58+742901.5) leads skydex.org/catwise-ultracool-ml-candidates (Atkinson, 2026-12-10). **8 singles have no prior report.**
+> - Files: `results/novelty/arxiv2026_sweep_gaia_dr4.csv` and `results/novelty/skydex_xmatch_2026-12-18.txt`. arXiv 2607.26332 (CatWISE–2MASS–Gaia DR3) cannot contain these objects, because it needs a DR3 parallax. Its source has no machine-readable table in any case (0 positions parsed).
+
 ## Selection (`src/gaia_dr4_ucd.py`)
 
 From `gaiadr4.gaia_source` (ESA archive):

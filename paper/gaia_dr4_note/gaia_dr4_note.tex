@@ -1,4 +1,5 @@
 %% DRAFT Research Note of the AAS. Not submitted. Status 2026-12-18.
+%% Correction 2026-12-18 (same day): an arXiv-table and Skydex check found prior reports of 7 of the 19 objects; claims reduced to 8 singles + 2 companions.
 %% Every number is produced by code at github.com/dawnstrata/cold-neighbours-t-dwarfs:
 %% src/gaia_dr4_ucd.py, src/gaia_dr4_companions.py, src/gaia_dr4_companion_vet.py,
 %% src/gaia_dr4_companion_nir.py, src/gaia_dr4_singles.py, src/simbad_pending.py; results in results/gaia_dr4/.
@@ -21,7 +22,7 @@
 \IfFileExists{email.tex}{\input{email.tex}}{\email{address withheld in public draft}}
 
 \begin{abstract}
-I searched Gaia DR4 for ultracool dwarfs within 50\,pc at $|b|>10^\circ$ that are missing from the UltracoolSheet. There are 15 candidate late-M and early-L dwarfs at 35--49\,pc that have their first parallax in DR4 and lie on the ultracool $G-W2$ locus, and none has an entry in SIMBAD or the Gaia-era ultracool catalogues. A common-parallax search finds 37 ultracool companions to brighter stars, against one in a displaced-field control. It blindly recovers the known brown-dwarf companion SCR J1214$-$2345\,B. Four companions with first parallaxes in DR4 are new candidate pairs that are absent from the WDS and from the El-Badry et al.\ wide-binary catalogue. The best is an L4--L6 candidate 121\,au from LP~671-61.
+I searched Gaia DR4 for ultracool dwarfs within 50\,pc at $|b|>10^\circ$ that are missing from the UltracoolSheet. Fifteen late-M and early-L dwarfs at 35--49\,pc have their first parallax in DR4 and lie on the ultracool $G-W2$ locus. Seven of them have been reported in 2026 by Backyard Worlds, a SPHEREx spectral library or the Skydex index, which leaves eight with no prior report. A common-parallax search finds 37 ultracool companions to brighter stars, against one in a displaced-field control, and blindly recovers the known brown-dwarf companion SCR J1214$-$2345\,B. Four companions have first parallaxes in DR4. Two of these, including an L4--L6 companion 121\,au from LP~671-61, were posted to Skydex a week earlier and are recovered independently here. The other two are new candidate pairs, absent from the WDS and the El-Badry et al.\ wide-binary catalogue.
 \end{abstract}
 
 \keywords{Ultracool dwarfs (1737) --- Brown dwarfs (185) --- Wide binary stars (1801) --- Trigonometric parallax (1713) --- Solar neighborhood (1509)}
@@ -38,7 +39,13 @@ I matched the 463 sources with $M_G>17$ to CatWISE2020 \citep{Marocco2021} withi
 \item 60 have no DR3 parallax, and most of these are spurious: they have no CatWISE counterpart or have $G-W2\approx3$--4, far from the locus;
 \item 17 lie within $2.5\sigma$ of the locus and have $0<W1-W2<0.7$.
 \end{itemize}
-Two of the 17 are dropped. One is the known L2 dwarf 2MASS J13033016$+$5127535. The other had a DR3 parallax under a different source ID. None of the remaining 15 (Table~\ref{tab:dr4}) has a SIMBAD object within $10''$ that classifies it, and none is in the Gaia-based ultracool-dwarf catalogues of \citet{Smart2017}, \citet{Reyle2018} or the GCNS. They have $M_G=17.2$--18.4 at 35--49\,pc. On the UltracoolSheet locus this corresponds to late-M and early-L types.
+Two of the 17 are dropped. One is the known L2 dwarf 2MASS J13033016$+$5127535. The other had a DR3 parallax under a different source ID. The remaining 15 (Table~\ref{tab:dr4}) have $M_G=17.2$--18.4 at 35--49\,pc. On the UltracoolSheet locus this corresponds to late-M and early-L types. None has a SIMBAD object within $10''$ that classifies it, and none is in the Gaia-based ultracool-dwarf catalogues of \citet{Smart2017}, \citet{Reyle2018} or the GCNS. Recent lists, however, include seven:
+\begin{itemize}
+\item five are in the 2026 Backyard Worlds catalogue \citep{Schneider2026}, and four of these also in the SPHEREx ultracool-dwarf library of \citet{Gagne2026};
+\item one, CWISE J143102.58$+$742901.5, leads a list of CatWISE ultracool candidates posted to the Skydex index on 2026 December 10 \citep{Atkinson2026a};
+\item one, 828682333108939008, was posted to Skydex as a companion on 2026 December 11 \citep{Atkinson2026b}.
+\end{itemize}
+The search recovered all seven independently. Eight have no report that I could find. I matched positions to the source tables of thirteen 2026 brown-dwarf papers and to every Skydex entry and its attached catalogues. The CatWISE--2MASS--Gaia DR3 candidate list of 2026 cannot contain these objects, because it requires a DR3 parallax.
 
 \section{Companions}
 
@@ -52,42 +59,42 @@ Seven companions have no DR3 parallax. Three are doubtful or known:
 \item one has a blue Pan-STARRS1 counterpart \citep{Chambers2016} and nothing in the Legacy Surveys DR10 \citep{Dey2019};
 \item one has parallaxes that differ by $2.9\sigma$.
 \end{itemize}
-The other four are new candidate pairs (Table~\ref{tab:dr4}). None is in the WDS \citep{Mason2001} or in \citet{ElBadry2021}. Neither of these lists any of the seven, though they do contain known pairs from this sample.
+The other four are candidate pairs (Table~\ref{tab:dr4}). None is in the WDS \citep{Mason2001} or in \citet{ElBadry2021}. Neither of these lists any of the seven, though they do contain known pairs from this sample. Two of the four, however, were posted to Skydex a week before this search as companions found in Gaia DR4 \citep{Atkinson2026b}, so they are independent recoveries.
 
-The best of the four is Gaia DR4 3758803305552601344, $4.8''$ (121\,au) from LP~671-61 at 24\,pc. It is a point source in the Legacy Surveys DR10. VHS \citep{McMahon2013} gives $J=15.25$ and $J-K_s=1.46$, so $M_J\approx13.2$, about L4--L6, near the hydrogen-burning limit. SIMBAD lists only the primary. Two other candidates are independently detected: 828682333108939008 in Pan-STARRS1 ($i-z=1.39$, about M9--L0), and 2359790173568843136 as a resolved source in the Legacy Surveys DR10. The fourth, 4372709335096842624, is $1.4''$ from its primary and has no independent detection, so it needs high-resolution imaging.
+The brightest-in-$J$ of the recovered pair is Gaia DR4 3758803305552601344, $4.8''$ (121\,au) from LP~671-61 at 24\,pc. It is a point source in the Legacy Surveys DR10. VHS \citep{McMahon2013} gives $J=15.25$ and $J-K_s=1.46$, so $M_J\approx13.2$, about L4--L6, near the hydrogen-burning limit. SIMBAD lists only the primary. \citet{Atkinson2026b} give a photometric type of L4. The other recovered companion, 828682333108939008, is detected in Pan-STARRS1 ($i-z=1.39$, about M9--L0). The two new pairs are 2359790173568843136, which the Legacy Surveys DR10 resolve as a separate source ($i-z=1.32$, late M), and 4372709335096842624, which is $1.4''$ from its primary with no independent detection and so needs high-resolution imaging.
 
 \begin{deluxetable*}{lllcccc}
-\tablecaption{Ultracool dwarfs with first parallaxes in Gaia DR4\label{tab:dr4}}
+\tablecaption{Ultracool dwarfs with first parallaxes in Gaia DR4; prior reports marked\label{tab:dr4}}
 \tablehead{\colhead{Gaia DR4 source\_id} & \colhead{CatWISE} & \colhead{Notes} & \colhead{$\varpi$ (mas)} & \colhead{$d$ (pc)} & \colhead{$M_G$} & \colhead{$G-W2$}}
 \startdata
 \multicolumn{7}{l}{\textit{Candidate companions}} \\
-3758803305552601344 & \nodata & $4.8''$/121\,au from LP~671-61 ($G=12.57$); VHS $J=15.25$ & 41.2 & 24 & 18.84 & \nodata \\
-4372709335096842624 & \nodata & $1.4''$/39\,au from a $G=14.30$ star; unconfirmed & 36.8 & 27 & 18.26 & \nodata \\
-2359790173568843136 & \nodata & $1.9''$/80\,au from a $G=13.53$ star; LS DR10 $i-z=1.32$ & 23.8 & 42 & 16.83 & \nodata \\
-828682333108939008 & J103017.62$+$420910.6 & $4.0''$/189\,au from a $G=17.07$ star; PS1 $i-z=1.39$ & 21.0 & 48 & 17.48 & 7.16 \\
+3758803305552601344 & \nodata & $4.8''$/121\,au from LP~671-61; Skydex (A26b) & 41.2 & 24 & 18.84 & \nodata \\
+4372709335096842624 & \nodata & $1.4''$/39\,au from a $G=14.30$ star; new, unconfirmed & 36.8 & 27 & 18.26 & \nodata \\
+2359790173568843136 & \nodata & $1.9''$/80\,au from a $G=13.53$ star; new & 23.8 & 42 & 16.83 & \nodata \\
+828682333108939008 & J103017.62$+$420910.6 & $4.0''$/189\,au from a $G=17.07$ star; Skydex (A26b) & 21.0 & 48 & 17.48 & 7.16 \\
 \multicolumn{7}{l}{\textit{Single objects on the ultracool locus}} \\
-5766914646323530112 & J173751.68$-$862320.0 & & 28.9 & 35 & 18.36 & 7.56 \\
+5766914646323530112 & J173751.68$-$862320.0 & BYW, SPHEREx lib. & 28.9 & 35 & 18.36 & 7.56 \\
 4018776469095056256 & J113236.10$+$274528.3 & & 26.8 & 37 & 18.00 & 7.23 \\
-3173635451950231680 & J044356.70$-$145659.1 & & 22.5 & 44 & 17.80 & 7.34 \\
-4344349867898744576 & J162600.56$-$100242.5 & & 24.2 & 41 & 17.75 & 7.37 \\
-1210349138660047360 & J152810.91$+$182354.3 & & 20.9 & 48 & 17.70 & 6.75 \\
+3173635451950231680 & J044356.70$-$145659.1 & BYW, SPHEREx lib. & 22.5 & 44 & 17.80 & 7.34 \\
+4344349867898744576 & J162600.56$-$100242.5 & BYW, SPHEREx lib. & 24.2 & 41 & 17.75 & 7.37 \\
+1210349138660047360 & J152810.91$+$182354.3 & BYW, SPHEREx lib. & 20.9 & 48 & 17.70 & 6.75 \\
 2456646801399860736 & J011725.96$-$124753.3 & 2MASS J01172601$-$1247532 (unclassified) & 24.8 & 40 & 17.69 & 7.30 \\
 6351112524511523328 & J232649.79$-$802406.8 & & 22.6 & 44 & 17.65 & 6.92 \\
 133910380141726464 & J024440.25$+$334715.0 & & 23.6 & 42 & 17.61 & 7.44 \\
 802795736279101440 & J100211.41$+$374316.3 & & 20.4 & 49 & 17.56 & 7.24 \\
-1700007536760882432 & J143102.58$+$742901.5 & & 20.7 & 48 & 17.55 & 7.21 \\
+1700007536760882432 & J143102.58$+$742901.5 & Skydex (A26a) & 20.7 & 48 & 17.55 & 7.21 \\
 969175008321443968 & J061714.94$+$480938.1 & & 21.1 & 48 & 17.52 & 6.77 \\
-1635366526607567232 & J165037.01$+$661509.1 & & 21.1 & 47 & 17.51 & 7.05 \\
-828682333108939008 & J103017.62$+$420910.6 & also a candidate companion (above) & 21.0 & 48 & 17.48 & 7.16 \\
+1635366526607567232 & J165037.01$+$661509.1 & BYW & 21.1 & 47 & 17.51 & 7.05 \\
+828682333108939008 & J103017.62$+$420910.6 & companion above; Skydex (A26b) & 21.0 & 48 & 17.48 & 7.16 \\
 6197952027939989632 & J150613.77$-$381927.4 & & 21.0 & 48 & 17.24 & 7.25 \\
 2385829907449050368 & J231156.87$-$223745.7 & & 21.3 & 47 & 17.22 & 6.82 \\
 \enddata
-\tablecomments{Distances are $1/\varpi$; parallax uncertainties are below 10\%. Positions, DR3/GCNS status, Pan-STARRS1, Legacy Surveys and VHS checks, and a figure of the $G-W2$ locus are in the repository.}
+\tablecomments{Distances are $1/\varpi$; parallax uncertainties are below 10\%. BYW: \citet{Schneider2026}; SPHEREx lib.: \citet{Gagne2026}; A26a, A26b: \citet{Atkinson2026a,Atkinson2026b}. Rows without a note have no prior report found. Positions, DR3/GCNS status, Pan-STARRS1, Legacy Surveys and VHS checks, and a figure of the $G-W2$ locus are in the repository.}
 \end{deluxetable*}
 
 \section{Caveats}
 
-These are photometric classifications. A new Gaia parallax does not mean a new ultracool dwarf: some of the 15 may already have been recognised in 2MASS or SDSS colour searches without a SIMBAD entry. I checked SIMBAD, VizieR, the WDS and El-Badry et al.\ through the CfA mirrors because CDS was down. The same search in the Galactic plane is incomplete, because the dense fields time out in the archive. All need spectra. Code and tables are at \url{https://github.com/dawnstrata/cold-neighbours-t-dwarfs}.
+These are photometric classifications. A first version of this note, written the same day, claimed all 19 objects as unreported; the arXiv-table and Skydex checks above were added afterwards and removed seven. A new Gaia parallax does not mean a new ultracool dwarf: some of the 15 may already have been recognised in 2MASS or SDSS colour searches without a SIMBAD entry. I checked SIMBAD, VizieR, the WDS and El-Badry et al.\ through the CfA mirrors because CDS was down. The same search in the Galactic plane is incomplete, because the dense fields time out in the archive. All need spectra. Code and tables are at \url{https://github.com/dawnstrata/cold-neighbours-t-dwarfs}.
 
 \begin{acknowledgments}
 This note is an output of an experimental, AI-driven public science effort in astronomy. The search, analysis and drafting were carried out with Claude Code (Anthropic) using the model Claude Opus 5.5. The author directed the work, reviewed the results and takes responsibility for the content. I am funded by a Junior Research Fellowship from Trinity College, Cambridge. This work uses data from the ESA mission Gaia, processed by the Gaia DPAC; CatWISE2020; Pan-STARRS1; the Legacy Surveys; VHS (ESO programme 179.A-2010); and SIMBAD, VizieR and the WDS, accessed through the CfA mirrors.

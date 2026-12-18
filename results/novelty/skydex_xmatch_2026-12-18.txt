@@ -1,0 +1,9 @@
+Skydex cross-match, 2026-12-18 (github.com/macrogrants/skydex, shallow clone of main, 1484 findings).
+Method: our 31 objects (5 submitted T dwarfs, 7 T/L-T candidates, 15 DR4 singles, 4 DR4 companions) matched within 15"
+to every finding's frontmatter coords and to every attached CSV/TSV catalogue with RA/Dec columns (4266 files scanned);
+also a designation-string grep for each CatWISE name. Positive control: the scan finds Atkinson's catalogue rows below.
+Matches:
+  Gaia DR4 1700007536760882432 (CWISE J143102.58+742901.5): skydex.org/catwise-ultracool-ml-candidates (lead object), 0.4"
+  Gaia DR4 3758803305552601344: skydex.org/gaia-dr4-wide-ultracool-companions (listed as 3758803305552601088, a float-rounded ID; same position, 0.0")
+  Gaia DR4 828682333108939008: skydex.org/gaia-dr4-wide-ultracool-companions catalog.csv, 0.0"
+No match for any of the 12 CatWISE T dwarfs / candidates, the other 12 DR4 singles, or companions 4372709335096842624 and 2359790173568843136.

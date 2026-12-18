@@ -7,7 +7,9 @@ Inputs and outputs:
 - Photometry: `results/highlat/followup/spherex/nwfail_*.csv`
 - Indices: `results/highlat/followup/spherex/nwfail_indices.csv`
 
-## Result: one new T-dwarf candidate, CWISE J084029.97−031345.3
+## Result: one T dwarf, CWISE J084029.97−031345.3 — an independent recovery, not new
+
+> **Correction 2026-12-18.** J0840−0313 was published on 2026-11-27 by Cepeda-Arroita & Rebolo (arXiv:2611.37777, Table `full_new`): SPHEREx type T6, 25 pc, μ = (−272, +109) mas/yr, J = 17.06. Our checks (UltracoolSheet, SIMBAD, 14 VizieR catalogues, web search) missed it; the arXiv-table sweep that would have caught it was not run on J0840 until the Skydex submission check (`results/novelty/arxiv2026_sweep_J0840_J2344_J0656.csv`). The measurements below stand as an independent recovery: two SPHEREx pipelines agree on T6, and our motion agrees with theirs. The novelty statements further down are superseded.
 
 ![J0840 SPHEREx](J0840_spherex.png)
 
