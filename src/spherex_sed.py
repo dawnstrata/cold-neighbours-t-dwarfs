@@ -69,7 +69,9 @@ def one(row, ra0, de0, pmra, pmdec, ep0):
         return None
     for _ in range(3):
         try:
-            r = requests.get(CUT, params=dict(ra=ra0, dec=de0, size=0.025, path=path), timeout=300)
+            # centre the cutout on the position at the SPHEREx epoch (~2025.5), not at ep0: fast movers drift
+            rc = ra0 + pmra * (2025.5 - ep0) / 3600 / np.cos(np.radians(de0)); dc = de0 + pmdec * (2025.5 - ep0) / 3600
+            r = requests.get(CUT, params=dict(ra=rc, dec=dc, size=0.025, path=path), timeout=300)
             h = fits.open(io.BytesIO(r.content)); break
         except Exception:
             time.sleep(5)

@@ -104,7 +104,8 @@ def calib():
         for n, (cl, sp) in ctrl.items():
             if n in idx and idx[n][key] not in ('', 'nan'):
                 ax.errorbar(sp, float(idx[n][key]), float(idx[n]['e' + key]), fmt='s', ms=4, color='k', mfc='k', zorder=4)
-                ax.annotate(cl, (sp, float(idx[n][key])), xytext=(4, 4), textcoords='offset points', fontsize=6)
+                off = (-62, -12) if (n == 'J1937_T2ctrl' and key == 'CH4_3p3') else (4, 4)
+                ax.annotate(cl, (sp, float(idx[n][key])), xytext=off, textcoords='offset points', fontsize=6)
         for n, col in cols.items():
             if n in idx and idx[n][key] not in ('', 'nan') and n in typ:
                 sp, lo, hi = (float(typ[n][k]) for k in ('sptnum', 'lo', 'hi'))

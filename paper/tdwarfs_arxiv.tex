@@ -22,7 +22,7 @@
 \IfFileExists{email.tex}{\input{email.tex}}{\email{address withheld in public draft}}
 
 \begin{abstract}
-I report five previously uncatalogued T dwarfs at photometric distances of 27--53\,pc. They were found in a search of CatWISE2020 for fast, red movers over the 34,089\,deg$^2$ at $|b|>10^\circ$. The search measures its own false-alarm rate with a time-reversed control and its completeness by blind recovery of known T and Y dwarfs. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, followed in WISE images over 2010--2024, and, for four of the five, recovered at an independent near-infrared epoch (UKIDSS 2008, VHS 2013, UHS 2013 and 2022). Forced photometry in 215--319 public SPHEREx exposures per object gives 0.75--5\um\ low-resolution spectra. All five show the methane absorption that defines the T class: the flux at 3.20--3.55\um\ is 0.09--0.29 of that at 3.90--4.20\um. With the same pipeline, the index is 0.97 for an L3.5 dwarf and $\approx0$ for a T7.3 dwarf. Calibrated on \tbd{34} known L5--Y1 dwarfs, the SPHEREx spectra give types of \tbd{T?--T?}, consistent with photometric types T3--T5. None of the five is in SIMBAD, the UltracoolSheet, SIMPLE, Gaia DR3 or DR4, or fifteen brown-dwarf discovery lists released in 2026. The work was carried out as an experimental, AI-driven public science effort; every step, including two corrections found during it, is public and reproducible.
+I report five previously uncatalogued T dwarfs at photometric distances of 27--53\,pc. They were found in a search of CatWISE2020 for fast, red movers over the 34,089\,deg$^2$ at $|b|>10^\circ$. The search measures its own false-alarm rate with a time-reversed control and its completeness by blind recovery of known T and Y dwarfs. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, followed in WISE images over 2010--2024, and, for four of the five, recovered at an independent near-infrared epoch (UKIDSS 2008, VHS 2013, UHS 2013 and 2022). Forced photometry in 215--319 public SPHEREx exposures per object gives 0.75--5\um\ low-resolution spectra. All five show the methane absorption that defines the T class: the flux at 3.20--3.55\um\ is 0.09--0.29 of that at 3.90--4.20\um. With the same pipeline, the index is 0.97 for an L3.5 dwarf and $\approx0$ for a T7.3 dwarf. Calibrated on 29 known L5--T9 dwarfs measured with the same pipeline, the SPHEREx spectra give types of T3.5--T4.5 ($\pm1$ subtype), consistent with photometric types T3--T5. None of the five is in SIMBAD, the UltracoolSheet, SIMPLE, Gaia DR3 or DR4, or fifteen brown-dwarf discovery lists released in 2026. The work was carried out as an experimental, AI-driven public science effort; every step, including two corrections found during it, is public and reproducible.
 \end{abstract}
 
 \keywords{Brown dwarfs (185) --- T dwarfs (1679) --- Proper motions (1295) --- Solar neighborhood (1509) --- Spectrophotometry (1556)}
@@ -78,7 +78,7 @@ Beyond the first-pass checks, I checked:
 \item coordinates parsed from the arXiv source files of thirteen brown-dwarf papers posted between April and December 2026, among them Backyard Worlds \citep[3,086 objects;][]{Schneider2026}, the SPHEREx T/Y search of \citet{CepedaArroita2026}, Euclid DR1 and LSST searches;
 \item two candidate lists released on Zenodo in the week of writing: a catalogue-free SPHEREx ultracool-dwarf search and six Euclid DR1 plus CatWISE candidates.
 \end{itemize}
-None contains any of the five. The positive controls are recovered: SIMPLE and the UltracoolSheet contain the T7.3, and Backyard Worlds and the SPHEREx library contain J1937$-$5514. Gaia DR3 \citep{Gaia2023} and Gaia DR4 have no source within $7''$ of any of the five, as expected for T dwarfs, and DR3 shows no co-moving star within $10^4$\,au. An all-VizieR cone search could not be completed and is in any case weak, because it also misses the known T7.3.
+None contains any of the five. The positive controls are recovered: SIMPLE and the UltracoolSheet contain the T7.3, and Backyard Worlds and the SPHEREx library contain J1937$-$5514. Gaia DR3 \citep{Gaia2023} and Gaia DR4 have no source within $7''$ of any of the five, as expected for T dwarfs, DR3 shows no co-moving star within $10^4$\,au, and DR4 has none within $10'$ (1.6--3.2$\times10^4$\,au) whose parallax is within a factor of two of the photometric distance and whose proper motion matches. An all-VizieR cone search could not be completed and is in any case weak, because it also misses the known T7.3.
 
 \section{Photometry, types and distances}
 \label{sec:phot}
@@ -149,33 +149,53 @@ Figure~\ref{fig:spherex} shows the binned spectra and Table~\ref{tab:spherex} th
 \end{itemize}
 Their $\mathrm{CH_4^{3.3}}$ indices are 0.09--0.29, against 0.97 for the L3.5 control, 0.14 for the known early T J1937$-$5514 and $\approx0$ for the T7.3 J2049$-$4431. For J0923$-$1959 the methane band is detected at $\approx60\sigma$, and for the faintest, J1047$+$8200, at $\approx14\sigma$. J1716$+$3401 has the noisiest spectrum, with few good exposures at 1.3--1.6\um, but its 3.3\um\ index is still $\approx24\sigma$ below the L3.5 value.
 
-\tbd{Calibration (Figure~\ref{fig:calib}).} \tbd{I ran the same pipeline on 34 UltracoolSheet dwarfs with near-infrared types L5--Y1 at $|b|>15^\circ$, two per subtype. The indices vary monotonically with type through the T sequence: [result]. Inverting the relation gives SPHEREx types of [J0923: T?; J1433: T?; J1047: T?; J2012: T?; J1716: T?], with uncertainties of $\pm$? subtypes.}
+\paragraph{Calibration} I ran the same pipeline on 34 UltracoolSheet dwarfs with near-infrared types L5--Y1, $13<W2<16$ and $|b|>15^\circ$, up to two per subtype (Figure~\ref{fig:calib}). I rejected calibrators whose SPHEREx $J$-band flux (1.20--1.32\um) differs from their catalogue MKO $J$ by more than a factor of 1.6. This removes one T8.5 blended with a neighbour and all four Y dwarfs, which are too faint at $J$ for SPHEREx. The remaining 29 span L5--T9.
+
+$\mathrm{CH_4^{3.3}}$ falls steeply from 0.88 at L5 to 0.2 at T3 and then flattens at 0.0--0.1 from T5 onward. $\mathrm{CH_4^H}$ stays at 1.1--1.3 through the L dwarfs and then falls steadily from T0 to T9. The two indices are therefore complementary: the 3.3\um\ band is the more sensitive through the early Ts, and the $H$ band through the late Ts.
+
+I fitted each index with a cubic in spectral type and added the intrinsic scatter about the fit (0.07 and 0.10) to the measurement errors. I then inverted both indices jointly, as a likelihood on a 0.1-subtype grid. Leave-one-out tests on the calibrators recover their published types with an rms of 1.0 subtype and no bias ($-0.1$). The known dwarfs used as controls come out right: J1937$-$5514 as T4 and J2049$-$4431 (T7.3) as T7.5 (T6.5--T8). The L3.5 control lies outside the calibrated range and comes out at the L5 edge, as expected.
+
+For the five, the SPHEREx types are T3.5--T4.5 (Table~\ref{tab:spherex}). For J1047$+$8200 and J1716$+$3401 only the 3.3\um\ index is available. Because that index flattens after T5, their types are bounded below but only weakly above, so later types cannot be excluded from SPHEREx alone. Their photometric types (T3--T4) favour the lower end.
 
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{fig_spherex.png}
 \caption{SPHEREx DR1 spectrophotometry, binned in 0.06\um\ windows and normalised at 4.0--4.6\um. Left column, top three (grey): controls, namely the L3.5 2MASS J0036$+$1821, with no methane, and the known T dwarfs J1937$-$5514 and J2049$-$4431. Black: the five new T dwarfs. Shaded bands mark methane absorption.\label{fig:spherex}}
 \end{figure*}
 
+\begin{figure*}[tbp]
+\includegraphics[width=0.85\textwidth]{fig_calib.png}
+\caption{SPHEREx methane indices against near-infrared spectral type. Open circles: the 29 UltracoolSheet calibrators measured with the same pipeline. Line and grey band: cubic fit and intrinsic scatter. Black squares: controls, at their published types. Stars: the five new T dwarfs, at their SPHEREx types, with 16th--84th percentile ranges. J1047$+$8200 and J1716$+$3401 have no $H$-band index.\label{fig:calib}}
+\end{figure*}
+
 \begin{deluxetable}{lcccc}
 \tablecaption{SPHEREx methane indices\label{tab:spherex}}
 \tablehead{\colhead{Object} & \colhead{$N_{\rm exp}$} & \colhead{$\mathrm{CH_4^{3.3}}$} & \colhead{$\mathrm{CH_4^{H}}$} & \colhead{Type}}
 \startdata
-J0923$-$1959 & 273 & $0.086\pm0.015$ & $0.68\pm0.07$ & \tbd{T?} \\
-J1433$+$0928 & 261 & $0.293\pm0.018$ & $0.64\pm0.05$ & \tbd{T?} \\
-J1047$+$8200 & 215 & $0.19\pm0.06$ & \nodata & \tbd{T?} \\
-J2012$-$0620 & 319 & $0.12\pm0.04$ & $0.64\pm0.10$ & \tbd{T?} \\
-J1716$+$3401 & 222 & $0.14\pm0.04$ & \nodata & \tbd{T?} \\
+J0923$-$1959 & 273 & $0.086\pm0.015$ & $0.68\pm0.07$ & T4.5 (T4--T5) \\
+J1433$+$0928 & 261 & $0.293\pm0.018$ & $0.64\pm0.05$ & T3.5 (T3--T4) \\
+J1047$+$8200 & 215 & $0.19\pm0.06$ & \nodata & T4 (T3--T8) \\
+J2012$-$0620 & 319 & $0.12\pm0.04$ & $0.64\pm0.10$ & T4.5 (T4--T5) \\
+J1716$+$3401 & 222 & $0.14\pm0.04$ & \nodata & T4.5 (T4--T9.5) \\
 \hline
-J1937$-$5514 (T4) & 259 & $0.14\pm0.02$ & $0.78\pm0.08$ & \\
-J2049$-$4431 (T7.3) & 246 & $-0.10\pm0.04$ & $0.15\pm0.09$ & \\
+J1937$-$5514 (T4) & 259 & $0.14\pm0.02$ & $0.78\pm0.08$ & T4 (T3--T4.5) \\
+J2049$-$4431 (T7.3) & 246 & $-0.10\pm0.04$ & $0.15\pm0.09$ & T7.5 (T6.5--T8) \\
 2MASS J0036$+$1821 (L3.5) & 251 & $0.970\pm0.004$ & $1.165\pm0.005$ & \\
 \enddata
-\tablecomments{Types are from the index--type relation of Section~\ref{sec:spherex}. Missing $\mathrm{CH_4^H}$ values had fewer than three good exposures in a window.}
+\tablecomments{SPHEREx types (16th--84th percentile range in brackets) from the joint index--type relation calibrated on 29 L5--T9 dwarfs (Section~\ref{sec:spherex}). Missing $\mathrm{CH_4^H}$ values had fewer than three good exposures in a window.}
 \end{deluxetable}
 
 \section{Discussion}
 
-The SPHEREx data turn five motion-selected candidates into T dwarfs without a dedicated spectrograph. The test is independent of the motion selection: it uses no WISE data, and it measures a spectral feature, not a colour. The same pipeline could be run on every motion-confirmed CatWISE mover.
+The SPHEREx data turn five motion-selected candidates into T dwarfs without a dedicated spectrograph. The test is independent of the motion selection: it uses no WISE data, and it measures a spectral feature, not a colour. The same pipeline could be run on every motion-confirmed CatWISE mover. As a first step I ran it on the ten two-epoch-confirmed movers from the same search at $|b|<10^\circ$, none of which passed the NEOWISE refit. Nine show no methane, or have SPHEREx fluxes dominated by neighbours. One young stellar object, CWISE J195901.12$+$290127.4, shows a 3\um\ absorption consistent with ice.
+
+The tenth, CWISE J065640.37$-$140647.3 ($b=-5.3^\circ$, $W2=15.26$), is a possible sixth T dwarf:
+\begin{itemize}
+\item SPHEREx gives $\mathrm{CH_4^H}=0.49\pm0.08$ (about T4.5). Its 3--4\um\ fluxes are contaminated by a galaxy $1.6''$ away.
+\item VHS gives $J=17.65$ and $J-K_s=0.35$.
+\item Pan-STARRS1 detects it only in $y$.
+\item Its motion is the weak point. The NEOWISE refit finds none, but the WISE blinks and the Pan-STARRS-to-VHS positions agree with the CatWISE motion in right ascension at about $4\sigma$.
+\end{itemize}
+I list it as a candidate only.
 
 The work also illustrates two traps that a reproducible pipeline caught and that a one-off analysis might not have.
 \begin{itemize}
@@ -187,7 +207,7 @@ Near-infrared spectra would fix the subtypes more precisely. J0923$-$1959 ($J\ap
 
 \section{Conclusions}
 
-I find five new T dwarfs at 27--53\,pc in CatWISE2020. Their motions are confirmed with time-reversed controls, NEOWISE refits, WISE blinks and independent near-infrared epochs. Their methane absorption is confirmed with public SPHEREx spectrophotometry. All code, intermediate tables and figures are public.
+I find five new T dwarfs at 27--53\,pc in CatWISE2020. Their motions are confirmed with time-reversed controls, NEOWISE refits, WISE blinks and independent near-infrared epochs. Their methane absorption is confirmed with public SPHEREx spectrophotometry, which, calibrated on 29 known L5--T9 dwarfs, places all five at T3.5--T4.5. All code, intermediate tables and figures are public.
 
 \begin{acknowledgments}
 This paper is an output of an experimental, AI-driven public science effort in astronomy. The search, analysis and drafting were carried out with Claude Code (Anthropic) using the model Claude Opus 5.5. The author directed the work, reviewed the results and takes responsibility for the content. \textit{Funding.} I am funded by a Junior Research Fellowship from Trinity College, Cambridge.

@@ -90,8 +90,15 @@ DEG = 3
 def calib_table():
     """Calibrator sptnum, indices and errors, from calib_list.csv and calib_indices.csv."""
     L = {tag(c): float(c['sptnum']) for c in csv.DictReader(open(LIST))}
+    J = {tag(c): float(c['J_MKO']) if c['J_MKO'] not in ('', 'nan') else np.nan for c in csv.DictReader(open(LIST))}
     T = []
     for r in csv.DictReader(open(os.path.join(S.OUT, 'calib_indices.csv'))):
+        # blend cut: SPHEREx J flux must agree with the catalogue MKO J (zero point 1560 Jy) within a factor 1.6
+        fj = float(r['F_J_uJy']) if r['F_J_uJy'] not in ('', 'nan') else np.nan
+        ratio = fj / (1560e6 * 10 ** (-0.4 * J.get(r['name'], np.nan)))
+        if np.isfinite(ratio) and not (1 / 1.6 < ratio < 1.6):
+            print('blend cut:', r['name'], 'SPHEREx/catalogue J flux =', round(ratio, 2))
+            continue
         if r['name'] in L and r['CH4_3p3'] not in ('', 'nan'):
             T.append(dict(name=r['name'], spt=L[r['name']], **{k: float(r[k]) for k in
                                                                 ('CH4_3p3', 'eCH4_3p3', 'CH4_H', 'eCH4_H')}))
