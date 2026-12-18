@@ -13,7 +13,7 @@
   "access_right": "open",
   "keywords": ["brown dwarfs", "T dwarfs", "ultracool dwarfs", "solar neighbourhood", "CatWISE", "SPHEREx", "Gaia DR4", "proper motions", "null results"],
   "related_identifiers": [
-    {"identifier": "https://github.com/dawnstrata/cold-neighbours-search", "relation": "isContinuationOf", "resource_type": "software"},
+    {"identifier": "https://github.com/dawnstrata/cold-neighbours-search", "relation": "continues", "resource_type": "software"},
     {"identifier": "https://skydex.org/cwise-five-t-dwarfs-spherex-methane", "relation": "isDocumentedBy", "resource_type": "dataset"},
     {"identifier": "https://skydex.org/cwise-lt-t-dwarf-candidates-spherex", "relation": "isDocumentedBy", "resource_type": "dataset"},
     {"identifier": "https://skydex.org/gaia-dr4-first-parallax-ultracool", "relation": "isDocumentedBy", "resource_type": "dataset"}
