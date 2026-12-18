@@ -39,3 +39,15 @@ Results are in [`results/followup_plane_blink_centroids_motion.csv`](../results/
   - CatWISE predicts (−247, +20). The RA motion is confirmed in direction and size at about 4σ; Dec agrees less well (about 2σ, since a y-band versus J-band centroid on a faint source is rough).
 - **Novelty:** not in the UltracoolSheet within 2′, and not in the 27 discovery tables `src/bd_lists.py` searched earlier. SIMBAD is not yet re-checked (CDS was down).
 - **Next:** a second VHS or UKIDSS epoch, or a deeper image, to measure the motion; then a near-infrared spectrum.
+
+### J0656−1406: Pan-STARRS single-epoch motion (2026-12-18)
+
+The PS1 DR2 detections within 3″ fall into two groups:
+- **The static galaxy, 1.6″ south:** r, i, z (and some y) detections at about (+0.4″, −1.5″) from the CatWISE position.
+- **A y-only northern component:** five detections from 2010.9 to 2013.8, which is the T-dwarf candidate.
+
+The northern component's motion is:
+- **y only:** μ = (−174 ± 99, +51 ± 99) mas/yr. The RA component points the CatWISE way (−247), but at only 1.8σ.
+- **Adding the CatWISE 2015.4 position:** (−173 ± 42, −26 ± 42) mas/yr. This is partly circular, because the CatWISE position defines the frame.
+
+So the motion is still marginal. Unlike J0840−0313, whose eight PS1 detections give a 13σ motion, J0656 needs a new deep epoch.
