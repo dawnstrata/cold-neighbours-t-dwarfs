@@ -27,19 +27,19 @@ J0923−1959, J1433+0928, J1047+8200, J2012−0620 and J1716+3401. Two knowns ar
 
 ## B. Gaia DR4 ultracool dwarfs (first parallaxes; `docs/GAIA_DR4_COMPANIONS.md`)
 
-**Companions with no DR3 parallax:**
+**Companions with no DR3 parallax** (none is in WDS or El-Badry et al. 2021; checked 2026-12-18; that catalogue holds 25/37 of our pairs, including SCR J1214−2345 B):
 
 | DR4 source_id | M_G | sep | primary | status | next step |
 |---|---|---|---|---|---|
-| 3758803305552601344 | 18.84 | 4.8″ / 121 au | LP 671-61 | **best new candidate**, about L4–L6 at 25 pc | WDS and El-Badry 2021 check; spectrum |
-| 828682333108939008 | 17.48 | 4.0″ / 189 au | G = 17.1 star | candidate, M9–L0 | WDS check |
-| 2359790173568843136 | 16.83 | 1.9″ / 80 au | G = 13.5 star | candidate, late M (LS DR10 resolves it) | WDS check |
+| 3758803305552601344 | 18.84 | 4.8″ / 121 au | LP 671-61 | **best new candidate**, about L4–L6 at 24 pc | spectrum |
+| 828682333108939008 | 17.48 | 4.0″ / 189 au | G = 17.1 star | candidate, M9–L0 | spectrum |
+| 2359790173568843136 | 16.83 | 1.9″ / 80 au | G = 13.5 star | candidate, late M (LS DR10 resolves it) | spectrum |
 | 4372709335096842624 | 18.26 | 1.4″ / 39 au | G = 14.3 star | possible, no independent detection | high-resolution imaging |
 | 2139666708740842880, 1222747334853673600 | — | — | — | doubtful (probably spurious or parallax mismatch) | — |
 
 1557363701402361344 is excluded: it is the known L2 2MASS J13033016+5127535.
 
-**Singles with first parallaxes in DR4:** 15 late-M/early-L dwarfs at 34–49 pc that have no entry in SIMBAD or the Gaia-era UCD catalogues. The list is `results/gaia_dr4/new_dr4_parallax_ucds.csv`, minus 1557363701402361344 (known L2) and 2142538358236028160 (it already had a DR3 parallax). Status: candidate, as a group. These are probably best written up together as a short note.
+**Singles with first parallaxes in DR4:** 15 late-M/early-L dwarfs at 34–49 pc that have no entry in SIMBAD or the Gaia-era UCD catalogues. The list is `results/gaia_dr4/new_dr4_parallax_ucds.csv`, minus 1557363701402361344 (known L2) and 2142538358236028160 (it already had a DR3 parallax). Status: candidate, as a group. Written up together with the companions as a short-note draft (not submitted): `paper/gaia_dr4_note/gaia_dr4_note.tex`.
 
 ## C. Pending searches, which may add entries
 
@@ -54,3 +54,4 @@ J0923−1959, J1433+0928, J1047+8200, J2012−0620 and J1716+3401. Two knowns ar
 ## Log
 
 - 2026-12-18: ledger created. Section A rows 1–6 added to the arXiv draft (Table "T-dwarf and L/T-transition candidates").
+- 2026-12-18: Section B written up as an RNAAS-style draft, `paper/gaia_dr4_note/` (4 companions, 15 singles); WDS and El-Badry checks done.

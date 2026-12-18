@@ -1,6 +1,6 @@
 # Gaia DR4: nearby ultracool dwarfs missing from the UltracoolSheet, and their bright companions
 
-*Search run 2026-12-17/18. Status: work in progress. CDS (SIMBAD, VizieR) was down all night; SIMBAD was checked through the CfA mirror at 06:50 GMT on 2026-12-18 (`src/simbad_pending.py` → `results/simbad_pending.csv`). The wide-binary catalogue and WDS checks are still to do.*
+*Search run 2026-12-17/18. Status: work in progress. CDS (SIMBAD, VizieR) was down all night; SIMBAD was checked through the CfA mirror at 06:50 GMT on 2026-12-18 (`src/simbad_pending.py` → `results/simbad_pending.csv`). The wide-binary catalogue and WDS checks were done on 2026-12-18. Short-note draft: `paper/gaia_dr4_note/`.*
 
 ## Selection (`src/gaia_dr4_ucd.py`)
 
@@ -47,7 +47,7 @@ The control cannot rule out a spurious Gaia detection beside a bright star, beca
 | 2139666708740842880 | 16.66 | 4.8 / 257 | 9.90 | PS1 source at 1.4″ is blue (i−z = 0.6); nothing in LS DR10 within 3″ | probably spurious |
 | 1222747334853673600 | 16.36 | 2.0 / 89 | 12.52 | LS DR10 photometry contaminated by the primary | parallaxes differ by 2.9σ; doubtful |
 
-**SIMBAD (CfA mirror, 10″ at J2000):** for each of the 7 companions without DR3 parallax, the only SIMBAD object within 10″ is the primary (LP 671-61 at 4.7″, UCAC4 459-069590, GR* 29, G 229-29 (K3), PM J15447+2455 (M3), and an Em* star) at the companion separation. None of these companions has its own SIMBAD entry, **except 1557363701402361344, which is the known L2 dwarf 2MASS J13033016+5127535**. Its 'primary' is the LM* 2MASS J13032992+5127582, 5.2″ away; this is a recovery, not a new companion. So the best candidate, 3758803305552601344 (4.8″ from LP 671-61), is not in SIMBAD. They have not yet been checked against WDS or the El-Badry et al. (2021) wide-binary catalogue. A web search found nothing for the best candidate's primary (2000 position about 11:03:25.4 −09:51:10). The re-check is one command: `.venv/bin/python src/gaia_dr4_ucd.py external`.
+**SIMBAD (CfA mirror, 10″ at J2000):** for each of the 7 companions without DR3 parallax, the only SIMBAD object within 10″ is the primary (LP 671-61 at 4.7″, UCAC4 459-069590, GR* 29, G 229-29 (K3), PM J15447+2455 (M3), and an Em* star) at the companion separation. None of these companions has its own SIMBAD entry, **except 1557363701402361344, which is the known L2 dwarf 2MASS J13033016+5127535**. Its 'primary' is the LM* 2MASS J13032992+5127582, 5.2″ away; this is a recovery, not a new companion. So the best candidate, 3758803305552601344 (4.8″ from LP 671-61), is not in SIMBAD. **WDS and El-Badry et al. (2021), CfA VizieR mirror, 2026-12-18:** none of the 7 is in either (60″ cones; `results/gaia_dr4/companions_elbadry.csv`). Positive controls: El-Badry contains 25 of our 37 pairs, including SCR J1214−2345 B, and the WDS query returns α Cen. A web search found nothing for the best candidate's primary (2000 position about 11:03:25.4 −09:51:10). The re-check is one command: `.venv/bin/python src/gaia_dr4_ucd.py external`.
 
 Files are in `results/gaia_dr4/`:
 

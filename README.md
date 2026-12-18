@@ -21,6 +21,7 @@ measure blind recovery. Null and negative results are reported as results.
 >   - 15 late-M/early-L dwarfs at 34–49 pc with first parallaxes in DR4 and no prior entry in SIMBAD or the Gaia-era UCD catalogues (two of the original 17 dropped: one known L2, one with a DR3 parallax under another ID).
 >   See [`docs/GAIA_DR4_COMPANIONS.md`](docs/GAIA_DR4_COMPANIONS.md). SIMBAD checks are pending (CDS was down overnight on 2026-12-17/18).
 > - **Wider CatWISE cuts (W1−W2 > 0.7, μ > 0.1″/yr):** three new L/T-transition candidates (J0907−0550 T2, J0227+1341 T2, J0640−5707 T1); blind recovery of known L5–Y dwarfs rises from 54 % to 68 %, and none of 74 control hits survives NEOWISE. See [`docs/WIDE_SEARCH.md`](docs/WIDE_SEARCH.md).
+> - **Gaia DR4 short note (draft, not submitted):** 15 late-M/early-L dwarfs with first parallaxes in DR4 and 4 new candidate ultracool companions; best is an L4–L6 candidate 121 au from LP 671-61. [`paper/gaia_dr4_note/`](paper/gaia_dr4_note/), details in [`docs/GAIA_DR4_COMPANIONS.md`](docs/GAIA_DR4_COMPANIONS.md).
 > - **Candidate ledger:** every candidate not yet in a submitted note, with status and next step, is in [`docs/CANDIDATE_LEDGER.md`](docs/CANDIDATE_LEDGER.md).
 > - **Not useful:** the SPHEREx HiPS all-sky cube (`src/spherex_cube.py`) gives a quick spectrum in about 5 s per source, but for W2 ≈ 14–15 sources its aperture indices are badly biased (J1433: −2.2 against 0.29 from forced photometry). It is for visualisation only, as IRSA says.
 
