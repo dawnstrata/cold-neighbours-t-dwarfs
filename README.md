@@ -14,6 +14,7 @@ measure blind recovery. Null and negative results are reported as results.
 > - **Corrected blinks:** sky-subtracted, unbiased centroids (`src/blink.py`). The plane candidates are now withdrawn: none moves.
 > - **A sixth T-dwarf candidate, in the plane:** CWISE J065640.37−140647.3 (≈T4.5, ≈35 pc). It shows SPHEREx H-band methane, a blue J−Ks and a Pan-STARRS y-only detection; its motion is probable but not yet secure. See [`docs/PLANE_SPHEREX.md`](docs/PLANE_SPHEREX.md).
 > - **A further T-dwarf candidate, at high latitude:** CWISE J084029.97−031345.3 (≈T6, ≈25–35 pc). It was set aside when NEOWISE confirmed its motion at only 2.9σ. SPHEREx shows the clearest methane spectrum in this work; VHS J−Ks is −0.2, Pan-STARRS detects it in z/y only, and VHS + Pan-STARRS + CatWISE positions give μ = (−287, +116) ± 29 mas/yr, along the CatWISE motion. See [`docs/NEOWISE_FAIL_SPHEREX.md`](docs/NEOWISE_FAIL_SPHEREX.md).
+> - **SPHEREx on 58 confirmed movers outside the UltracoolSheet:** 56 show T-dwarf methane. Most are known or catalogued (the sheet misses recent candidate lists), so this is a second validation (literature T4 → T4.5, T8 → T8) and gives SPHEREx types for 30 catalogue-only candidates. It also upgrades **CWISE J234430.82−173143.8** from 'doubtful blend' to a T-dwarf candidate: methane (≈T4 or later), a resolved i-dropout counterpart 2″ from the background star in Legacy Surveys DR10, and 5.4σ NEOWISE motion. See [`docs/CONFIRMED_MOVERS_SPHEREX.md`](docs/CONFIRMED_MOVERS_SPHEREX.md).
 > - **Gaia DR4 searches:**
 >   - nearby ultracool dwarfs missing from the UltracoolSheet;
 >   - common-parallax companions (37 pairs against 1 in the control), including a blind recovery of the known brown dwarf SCR J1214−2345 B and seven pairs with new DR4 parallaxes;
@@ -203,7 +204,7 @@ fail have fitted motions consistent with CatWISE, but at < 3σ. So the test is ~
 | J193713.96−551440.0 | 15.03 | 1.14 / 1.13 | 0.22 | 39 | south of PS1 | |
 | J104731.52+820036.8 | 15.44 | 1.26 / 1.12 | 0.23 | 44 | z 21.0 | Legacy Surveys: z-only point source (z_AB 20.6, no g/r): **T-dwarf dropout** |
 | J171615.68+340159.2 | 15.54 | 1.09 / 1.09 | 0.27 | 51 | z 21.6, y 19.6 | Legacy Surveys: z-only (z_AB 20.5), but fitted as extended |
-| J234430.82−173143.8 | 14.81 | 1.20 / 1.27 | 0.20 | 34 | grizy all detected | **doubtful**: a Gaia star (G = 19.6, ϖ = 0.6 mas, μ = 9 mas/yr) sits 1″ away; probably a blend |
+| J234430.82−173143.8 | 14.81 | 1.20 / 1.27 | 0.20 | 34 | grizy all detected | **doubtful**: a Gaia star (G = 19.6, ϖ = 0.6 mas, μ = 9 mas/yr) sits 1″ away; probably a blend. *Update 2026-12-18: SPHEREx methane and a resolved i-dropout counterpart make it a T-dwarf candidate; see docs/CONFIRMED_MOVERS_SPHEREX.md* |
 
 So the NEOWISE test leaves **six plausible T dwarfs at 30–50 pc**; one of them (J1937−5514) later turned out to be in the 2026 Backyard Worlds list, so five remain (see the vetting below) (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
 each confirmed at three independent epochs (AllWISE 2010, CatWISE 2015.9, NEOWISE 2014–2024) and absent from
