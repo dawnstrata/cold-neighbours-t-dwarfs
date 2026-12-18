@@ -1,0 +1,6 @@
+designation,ra_deg_ep2015p4,dec_deg_ep2015p4,source,w2_mag,w1_minus_w2_mag,spherex_ch4_3p3,e_ch4_3p3,spherex_ch4_h,e_ch4_h,spherex_type,motion_evidence,d_phot_pc
+CWISE J064010.34-570748.9,100.043083,-57.13025,wider-net search; failed strict NEOWISE agreement,14.27,0.81,0.378,0.012,1.093,0.036,T1 (T0.5-T1.5),"NEOWISE 44 sigma (+15,+328 mas/yr); W2 blink",25-34
+CWISE J090730.05-055051.8,136.875208,-5.847722,wider-net search,14.86,0.78,0.316,0.022,1.042,0.105,T2 (T1-T2.5),AllWISE + NEOWISE + W2 blink,35-46
+CWISE J022721.69+134149.2,36.840375,13.697,wider-net search,15.08,0.9,0.33,0.042,1.034,0.126,T2 (T1-T2.5),AllWISE + NEOWISE + W2 blink,35-46
+CWISE J234430.82-173143.8,356.128417,-17.528833,"confirmed mover outside UltracoolSheet; 1"" from background star",15.45,2.0,0.16,0.027,0.662,0.056,T4 (T3.5-T5),NEOWISE 5.4 sigma,~34
+CWISE J065640.37-140647.3,104.168208,-14.113139,Galactic plane (b=-5.3); failed NEOWISE refit,15.26,1.09,,,0.491,0.081,about T4.5 (H band only),"WISE blinks and PS1-VHS, ~4 sigma in RA; marginal",~35
