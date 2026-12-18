@@ -1,0 +1,3 @@
+J1130_control | J/ApJ/889/74 (Meisner 2020a CatWISE BDs): 11
+J0840 | none
+J0656 | none

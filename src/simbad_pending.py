@@ -1,11 +1,11 @@
 """Wait for CDS SIMBAD, then cone-search (10") every object still awaiting a SIMBAD check:
 the 17 DR4 first-parallax ultracool dwarfs, the 7 DR4 companions without DR3 parallax (and their primaries),
-the plane T candidate J0656-1406 and the five. Positions are propagated to J2000.
+the T candidates J0656-1406 and J0840-0313, and the five. Positions are propagated to J2000.
 Writes results/simbad_pending.csv. Polls every 15 min until --until (HH:MM, local) if SIMBAD is down."""
 import csv, io, os, sys, time, datetime
 import numpy as np, requests
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-TAP = 'https://simbad.cds.unistra.fr/simbad/sim-tap/sync'
+TAP = os.environ.get('SIMBAD_TAP', 'https://simbad.cfa.harvard.edu/simbad/sim-tap/sync')  # CfA mirror (CDS was down 2026-12-17/18)
 
 
 def tap(q):
@@ -30,7 +30,8 @@ def targets():
     for name, ra, de, pa, pd in [('J0656-1406 plane T cand', 104.1682108, -14.1131647, -0.24723, 0.0206),
                                  ('J0923', 140.8698892, -19.9909021, -0.17354, 0.17),
                                  ('J1433', 218.3652170, 9.4685971, -0.22956, 0.01328),
-                                 ('J1047', 161.8813881, 82.0102520, 0, 0), ('J2012', 303.0044910, -6.3434820, 0, 0),
+                                 ('J1047', 161.8813881, 82.0102520, -0.17730, -0.14666), ('J2012', 303.0044910, -6.3434820, -0.13398, -0.26400),
+                                 ('J0840-0313 high-lat T cand', 130.1249078, -3.2292637, -0.33448, 0.14000),
                                  ('J1716', 259.0653681, 34.0331363, -0.09352, 0.25810)]:
         T.append((name, ra - pa * 15.4 / 3600 / np.cos(np.radians(de)), de - pd * 15.4 / 3600))
     return T

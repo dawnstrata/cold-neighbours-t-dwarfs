@@ -24,7 +24,7 @@ Inputs and outputs:
 | blinks (corrected centroids) | (186, 51) ± (49, 64) in the blink sign convention, against predicted (335, 140) |
 | ground-based fit (VHS J, VHS Ks, PS1, CatWISE) | **(−287, +116) ± 29 mas/yr**, CatWISE reference epoch 2015.4; within 1.6σ of the CatWISE motion |
 | UltracoolSheet | nothing within 5′; also not in our known-BD lists |
-| literature | a web search finds nothing; SIMBAD has been down all night and is still to be checked |
+| literature | not in 14 brown-dwarf/motion catalogues on the CfA VizieR mirror (`src/bd_catalog_check.py`, `results/novelty/bd_catalog_check.txt`): 2025 multi-epoch-WISE UCD candidates (J/A+A/695/A195), Meisner 2020a/b, Kirkpatrick 2019/2021, Best 2020/2021, Meisner 2021, Rothermich 2024, DES Y3 LT, and others. Positive controls recovered: CWISEP J1130+3139 → Meisner 2020a; J0006−1905 → J/A+A/695/A195. J0656−1406 is likewise in none. A web search finds nothing. SIMBAD (CDS and the CfA mirror) is still unavailable |
 
 Sanity checks against the 29 calibrators:
 - The SPHEREx 4.0–4.6 µm flux is about twice a naive W2 conversion. This is normal for T dwarfs: the calibrators have a median ratio of 1.8, and T4–T7 dwarfs 1.6–2.5. It is not a blend sign. The same holds for J0656−1406.
