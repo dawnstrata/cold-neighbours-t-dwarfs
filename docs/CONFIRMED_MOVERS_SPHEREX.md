@@ -39,7 +39,7 @@ The two normal dwarfs with good S/N, T4 and T8, are recovered within half a subt
    - SPHEREx shows methane: CH4_3p3 = 0.16 ± 0.03, CH4_H = 0.66 ± 0.06, T4 (T3.5–T5). A normal star cannot produce this, and the star's light can only dilute it, so the true type is probably T4 or later.
    - Legacy Surveys DR10 resolves a separate PSF source 2.1″ from the star, at (−1.06″, −1.88″) from the CatWISE position. It has z = 21.2, i ≈ 25.7 (i−z ≈ 4.5) and no g, with forced unWISE W1 ≈ 17.4 and W2 ≈ 15.45 (Vega; W1−W2 ≈ 1.95). These are T-dwarf colours; the star's light pulls the CatWISE centroid north of it.
    - The NEOWISE refit gives (−161, −82) ± (25, 22) mas/yr, 5.4σ, agreeing with CatWISE (−165, −122).
-   - It is in neither SIMBAD (as its own entry) nor the brown-dwarf catalogues checked. Pan-STARRS does not detect the faint red source in single epochs, and VHS returned no source.
+   - It has no SIMBAD entry of its own and is in none of the 14 brown-dwarf/motion catalogues of `src/bd_catalog_check.py` (`results/novelty/bd_catalog_check.txt`). Pan-STARRS does not detect the faint red source in single epochs, and VHS returned no source.
    - **Status: T-dwarf candidate** (methane, red resolved counterpart, NEOWISE motion). A deblended position at a second epoch is still needed.
 
 ## Table (58 measured)
