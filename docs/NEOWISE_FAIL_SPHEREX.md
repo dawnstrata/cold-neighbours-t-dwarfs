@@ -41,3 +41,15 @@ None shows clear methane:
 - **Inconclusive:** J152610.63 (F_4µm 74 ± 12, CH4_3p3 0.28 ± 0.16, CH4_H unconstrained). Too faint to call.
 
 This is the third SPHEREx screen, after the five and the plane movers. Across 23 + 10 rejected or unconfirmed movers, SPHEREx finds two T-like spectra: J0840 here, and J0656 in the plane.
+
+## False-alarm control: the 14 time-reversed control sources
+
+As a check, the same SPHEREx screen ran on the 14 control sources from the NEOWISE test. These are the time-reversed selections: sources whose CatWISE motion is noise by construction, and which match the forward movers in W2 and W1−W2. Targets: `results/highlat/control_spherex_targets.txt`. Indices: `results/highlat/followup/spherex/ctrl_indices.csv`.
+
+| result | number |
+|---|---|
+| not detected at 4 µm (< 3σ) | 6 |
+| detected, flat indices (CH4_3p3 = 0.54–1.16; CH4_H ≥ 0.7 where measured) | 8 |
+| **methane-like (CH4_3p3 ≲ 0.35 at ≥ 3σ from 0.6, with a J detection)** | **0** |
+
+So the T-like spectrum of J0840 is not something the selection or the photometry produces by chance. With 0/14 in the controls and 1/23 in the forward set, the rate is too small for a statistical comparison, but no control spectrum comes close. For reference, J0840 has CH4_3p3 = 0.11 ± 0.03 and CH4_H = 0.32 ± 0.05 at F_J = 293 µJy.
