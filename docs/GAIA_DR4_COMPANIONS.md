@@ -54,3 +54,17 @@ Files are in `results/gaia_dr4/`:
 - `sample.csv` (990), `sample_ucs.csv`, `unmatched_ucs.csv` (501);
 - `companions.csv`, `companions_control.csv`;
 - `companions_vet.csv` (DR3, PS1), `companions_nir.csv` (VHS, LS DR10).
+
+## Single objects: first parallaxes in DR4 (`src/gaia_dr4_singles.py`)
+
+I cross-matched the 463 sample objects with M_G > 17 to CatWISE2020 (within 2″ at 2015.4). The 261 that are in the UltracoolSheet define the ultracool locus in G−W2 against M_G (quadratic fit, rms 0.33 mag).
+
+Of the 191 not in the UltracoolSheet:
+
+- **131 had a DR3 parallax**, and 129 of those are in GCNS, so they are catalogued.
+- **60 have no DR3 parallax.** Most of these are clearly spurious: no CatWISE counterpart, or G−W2 ≈ 3–4 mag, far off the locus.
+- **17 lie on the locus** (within 2.5σ, with 0 < W1−W2 < 0.7). These are late-M/early-L dwarfs at 34–49 pc whose first parallax is in DR4. Two of them are companions from the table above (1557363701402361344 and 828682333108939008).
+
+The list is [`results/gaia_dr4/new_dr4_parallax_ucds.csv`](../results/gaia_dr4/new_dr4_parallax_ucds.csv); DR3 and GCNS status for all 191 is in `singles_status.csv`.
+
+Being new in Gaia does not make an object a new ultracool dwarf: many may already be known from 2MASS/SDSS photometric searches. SIMBAD is the next check (CDS was down).
