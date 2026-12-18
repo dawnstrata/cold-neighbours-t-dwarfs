@@ -37,6 +37,8 @@ measure blind recovery. Null and negative results are reported as results.
 ## Plane candidates (two-epoch confirmed, not in SIMBAD)
 
 > **Update 2026-12-17:** none of these 8 is confirmed by the NEOWISE single-exposure test (see *Away from the plane*). Treat them as probable blends unless deeper imaging says otherwise.
+>
+> **Update 2026-12-18 (withdrawn):** the corrected (sky-subtracted, unbiased-centroid) blinks of 2010–2024 WISE/NEOWISE frames confirm this. None of the 10 sources in the table moves as CatWISE predicts; the measured motions are consistent with zero, except J195901.12+290127.4, which shifts by about 0.18″/yr in a direction that disagrees with CatWISE and lies beside a submm clump (a variable, blended YSO). Results: [`results/followup_plane_blink_centroids_motion.csv`](results/followup_plane_blink_centroids_motion.csv); GIFs in `docs/blinks_plane/`. The plane search therefore has no surviving candidates.
 
 Ranked by photometric distance, which uses W2 and W1−W2 fitted to SIMBAD L5–Y dwarfs with parallaxes (scatter
 ≈ 0.6–0.8 mag). "PS1 track" means Pan-STARRS1 has an object on the predicted 2010–2014 track. For slow movers that
