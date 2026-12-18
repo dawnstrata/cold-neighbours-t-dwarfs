@@ -13,13 +13,40 @@ import gaia_dr4_ucd as G  # noqa: E402
 
 ROOT = G.ROOT; OUT = os.path.join(ROOT, 'results', 'gaia_dr4', 'plane'); os.makedirs(OUT, exist_ok=True)
 WHERE = ('parallax > 20 AND parallax_over_error > 10 AND ruwe < 1.4 AND visibility_periods_used >= 12 '
-         'AND ABS(b) <= 10 AND ipd_frac_multi_peak < 5 AND phot_g_mean_mag + 5*LOG10(parallax/100.) > 17')
+         'AND b BETWEEN -10 AND 10 AND ipd_frac_multi_peak < 5 AND parallax > 100*POWER(10, (17 - phot_g_mean_mag)/5.)')
+# M_G > 17 written without LOG10: the archive fails ('Cannot execute query', or 408) when LOG10 meets parallax <= 0 rows
 f = lambda x: float(x) if x not in ('', None, 'nan', 'null') else np.nan
 
 S = []
-for ra0 in range(0, 360, 30):        # 30-deg RA slices: the full plane scan exceeds the archive's time limit
-    part = G.tap(G.GAIA, f'SELECT {G.COLS} FROM gaiadr4.gaia_source WHERE {WHERE} AND ra >= {ra0} AND ra < {ra0 + 30}')
-    print('RA', ra0, len(part), flush=True); S += part
+import json, tempfile
+CACHE = os.environ.get('CNS_CHUNKS', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'gaia_dr4', 'plane', 'chunks'))
+os.makedirs(CACHE, exist_ok=True)
+for attempt in range(4):              # HEALPix level-1 chunks via the indexed source_id; cached, so a rerun resumes
+    todo = [p for p in range(48) if not os.path.exists(os.path.join(CACHE, f'{p}.json'))]
+    for p in todo:
+        lo, hi = p * 4 ** 11 * 2 ** 35, (p + 1) * 4 ** 11 * 2 ** 35
+        try:
+            part = G.tap(G.GAIA, f'SELECT {G.COLS} FROM gaiadr4.gaia_source WHERE source_id >= {lo} AND source_id < {hi} AND {WHERE}')
+        except RuntimeError:
+            part = []                  # dense chunk: split into its four HEALPix level-2 children
+            try:
+                for k in range(4):
+                    l2, h2 = lo + k * (hi - lo) // 4, lo + (k + 1) * (hi - lo) // 4
+                    part += G.tap(G.GAIA, f'SELECT {G.COLS} FROM gaiadr4.gaia_source WHERE source_id >= {l2} AND source_id < {h2} AND {WHERE}')
+            except RuntimeError:
+                print('hpx1', p, 'failed, will retry', flush=True); continue
+        json.dump(part, open(os.path.join(CACHE, f'{p}.json'), 'w'))
+        print('hpx1', p, len(part), flush=True)
+    if not todo:
+        break
+missing = [p for p in range(48) if not os.path.exists(os.path.join(CACHE, f'{p}.json'))]
+if missing and not os.environ.get('CNS_ALLOW_MISSING'):
+    sys.exit(f'chunks still missing: {missing}')
+print('HEALPix level-1 chunks missing (archive timeouts):', missing, flush=True)
+for p in range(48):
+    if p in missing:
+        continue
+    S += json.load(open(os.path.join(CACHE, f'{p}.json')))
 for r in S:
     p, g = float(r['parallax']), float(r['phot_g_mean_mag'])
     r['M_G'] = round(g + 5 * np.log10(p / 100), 2); rp = r['phot_rp_mean_mag']

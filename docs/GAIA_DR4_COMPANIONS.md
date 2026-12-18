@@ -78,3 +78,13 @@ So about 16 of the 17 have no previous ultracool classification in SIMBAD. A che
 - 828682333108939008: its GCNS match is its 4″ emission-line neighbour, not itself.
 
 **Net: 15 of the 17 have no previous entry in SIMBAD or in the UCD catalogues checked.** These are late-M/early-L dwarfs at 34–49 pc whose first parallaxes come from Gaia DR4.
+
+## Galactic plane (|b| ≤ 10°) first-parallax search: in progress (`src/gaia_dr4_plane.py`)
+
+This uses the same selection as the singles search, restricted to |b| ≤ 10° and M_G > 17; the COUNT query gives 501 sources. It then runs the UCS match, the DR3/GCNS status check, CatWISE, and the G−W2 locus test.
+
+Two archive problems came up:
+- **LOG10 failure.** With `phot_g_mean_mag + 5*LOG10(parallax/100.) > 17`, the ESA archive returns "Cannot execute query" or a 408 job timeout for every slice. This is presumably because LOG10 meets non-positive parallaxes when the planner evaluates the cut first. The equivalent `parallax > 100*POWER(10, (17 - phot_g_mean_mag)/5.)` runs in about 9 s per chunk.
+- **Dense chunks and an outage.** The sky is queried in 48 HEALPix level-1 chunks through the indexed `source_id`, cached in `results/gaia_dr4/plane/chunks/`. Up to 09:15 GMT on 2026-12-18, 40/48 chunks (181 sources) were fetched. Chunks 28 and 41–47 are the dense plane regions; they timed out even when split into 4 and 16 sub-chunks, and then the archive went down entirely (HTTP 503).
+
+To resume: `.venv/bin/python src/gaia_dr4_plane.py` (cached chunks are skipped). `CNS_ALLOW_MISSING=1` proceeds without the missing chunks.
