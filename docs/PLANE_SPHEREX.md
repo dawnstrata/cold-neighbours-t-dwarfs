@@ -10,10 +10,14 @@ Results are in [`results/followup_plane_blink_centroids_motion.csv`](../results/
 | candidate | blink motion vs CatWISE | CH4_3.3 | CH4_H | SPHEREx 4 µm vs W2 | verdict |
 |---|---|---|---|---|---|
 | **J065640.37−140647.3** | 194±41, 34±48 mas/yr vs 247, 20 (agrees; 4.7σ in RA) | 0.18±0.03 | **0.49±0.08** | 268 µJy vs 135 (blended) | **T-dwarf candidate, ≈T4.5** |
-| J073557.42−240443.9 | no motion | 0.31 | 1.28±0.14 | 2815 vs 780 (bright neighbour dominates) | not a T dwarf; probably a blend |
+| J073557.42−240443.9 | no motion | 0.31 | 1.28±0.14 | 2815 vs 780 | not a T dwarf: deep 3.0 µm water-ice and 4.27 µm CO₂-ice absorption on a rising red continuum (an embedded YSO, or a star behind a dark cloud; b = −1.7°) |
 | J195901.12+290127.4 | moves, disagrees | ≈0 | 0.87 | 2695 vs ≈1000 | YSO: 3 µm absorption (ice), beside a submm clump |
 | J204655.63+301322.5, J045552.61+514024.0 | no motion | 0.9–1.1 (static runs noisy) | ≈1.0 | negative or noisy | no methane; artefacts |
 | other five | no motion | noisy or ≈1 | ≈1 | low S/N | nothing |
+
+![J0656 SPHEREx](plane_J0656_spherex.png)
+
+*SPHEREx DR1 spectra, binned at 0.06 µm and normalised at 4.0–4.6 µm. Top: J0656−1406, with a J peak, 1.4 µm water, an H peak cut by methane, a suppressed 3.3 µm region and a 4 µm peak. Middle: the T4.5 J0923−1959 for comparison. Bottom: J0735−2404, an ice-absorbed red source.*
 
 ## CWISE J065640.37−140647.3: a sixth T-dwarf candidate (Galactic latitude −5.3°)
 
