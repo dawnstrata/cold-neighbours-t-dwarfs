@@ -1,0 +1,98 @@
+{
+ "plane": {
+  "n_quality": 148725,
+  "n_quality_old_space": 71456,
+  "n_confirmed": 82,
+  "n_control": 25,
+  "n_confirmed_new_space": 50,
+  "n_control_new_space": 22,
+  "n_confirmed_not_old": 52,
+  "n_control_not_old": 22,
+  "n_not_in_simbad": 46,
+  "n_ctrl_not_in_simbad": 18,
+  "control_rate_per_confirmed": 0.305,
+  "control_rate_per_confirmed_new_space": 0.44,
+  "neowise_control": {
+   "moves, disagrees": 6,
+   "no significant NEOWISE motion": 12,
+   "too few detections": 7
+  },
+  "neowise_forward": {
+   "moves, agrees": 6,
+   "moves, disagrees": 11,
+   "no significant NEOWISE motion": 23,
+   "too few detections": 5
+  },
+  "novelty_funnel": {
+   "not_in_simbad": 46,
+   "not_in_tables": 45,
+   "not_in_ucs": 45,
+   "neowise_pass": 6,
+   "not_already_examined": 6
+  }
+ },
+ "highlat": {
+  "n_quality": 16670,
+  "n_quality_old_space": 9191,
+  "n_confirmed": 582,
+  "n_control": 49,
+  "n_confirmed_new_space": 202,
+  "n_control_new_space": 35,
+  "n_confirmed_not_old": 204,
+  "n_control_not_old": 35,
+  "n_not_in_simbad": 171,
+  "n_ctrl_not_in_simbad": 41,
+  "control_rate_per_confirmed": 0.084,
+  "control_rate_per_confirmed_new_space": 0.173,
+  "neowise_control": {
+   "moves, disagrees": 1,
+   "no significant NEOWISE motion": 43,
+   "too few detections": 5
+  },
+  "neowise_forward": {
+   "moves, agrees": 25,
+   "moves, disagrees": 6,
+   "no significant NEOWISE motion": 84,
+   "too few detections": 10
+  },
+  "novelty_funnel": {
+   "not_in_simbad": 171,
+   "not_in_tables": 125,
+   "not_in_ucs": 124,
+   "neowise_pass": 24,
+   "not_already_examined": 17
+  }
+ },
+ "recovery": {
+  "old target (T/Y, W1-W2>1, mu>0.3)": {
+   "n": 236,
+   "wide": 179,
+   "old": 179
+  },
+  "wide target, all (L5-Y, W1-W2>0.7, mu>0.15)": {
+   "n": 389,
+   "wide": 264,
+   "old": 211
+  },
+  "wide target L5-L9.5": {
+   "n": 9,
+   "wide": 8,
+   "old": 0
+  },
+  "wide target T0-T4.5": {
+   "n": 102,
+   "wide": 73,
+   "old": 36
+  },
+  "wide target T5-Y": {
+   "n": 278,
+   "wide": 183,
+   "old": 175
+  },
+  "wide target, new space only (W1-W2 0.7-1 or mu 0.15-0.2)": {
+   "n": 99,
+   "wide": 53,
+   "old": 0
+  }
+ }
+}

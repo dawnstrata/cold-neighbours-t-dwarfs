@@ -4,7 +4,8 @@ the signature of nearby T and Y brown dwarfs -- tile by tile, storing only the f
 Tiles: HEALPix nside 8 (53.7 deg^2) nested ICRS pixels whose centre has |b| < MAXB + 4 deg; rows are later cut to the
 requested |b|. Server-side cuts (deliberately loose; tighter cuts are made in candidates.py):
     W1-W2 > 1.0, total motion > 0.2 "/yr, motion S/N > 4, W2 S/N > 8.
-One CSV per tile in data/tiles/ (few kB each).
+One CSV per tile in data/tiles/ (few kB each). The colour/motion floors and the tile directory can be changed with
+CNS_W1W2, CNS_MUMIN and CNS_TILES (wide net: CNS_W1W2=0.7 CNS_MUMIN=0.1 CNS_TILES=data/tiles_wide).
 
   .venv/bin/python src/fetch.py --maxb 10
 """
@@ -19,13 +20,19 @@ import astropy.units as u
 from astropy.coordinates import SkyCoord
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TILES = os.path.join(ROOT, 'data', 'tiles')
+# Wider nets (e.g. the L/T-transition run) set these; defaults are the original search.
+#   CNS_TILES  tile directory relative to the repo (default data/tiles)
+#   CNS_W1W2   server-side W1-W2 floor (default 1.0)
+#   CNS_MUMIN  server-side total-motion floor in "/yr (default 0.2)
+TILES = os.path.join(ROOT, os.environ.get('CNS_TILES', os.path.join('data', 'tiles')))
+W1W2_MIN = float(os.environ.get('CNS_W1W2', 1.0))
+MU_MIN = float(os.environ.get('CNS_MUMIN', 0.2))
 HP = HEALPix(nside=8, order='nested', frame='icrs')
 TAP = 'https://irsa.ipac.caltech.edu/TAP/sync'
 COLS = ('source_name,ra_pm,dec_pm,meanobsmjd,pmra,pmdec,sigpmra,sigpmdec,w1mpro_pm,w1sigmpro_pm,w2mpro_pm,w2sigmpro_pm,'
         'w1snr_pm,w2snr_pm,par_pm,par_pmsig,par_stat,par_sigma,ab_flags,cc_flags,n_aw,dist_cc,nb,na,chi2pmra,chi2pmdec,'
         'pmcode,glon,glat')
-CUTS = ('w1mpro_pm - w2mpro_pm > 1.0 AND pmra*pmra + pmdec*pmdec > 0.04 AND '
+CUTS = (f'w1mpro_pm - w2mpro_pm > {W1W2_MIN:g} AND pmra*pmra + pmdec*pmdec > {MU_MIN * MU_MIN:g} AND '
         'pmra*pmra + pmdec*pmdec > 16*(sigpmra*sigpmra + sigpmdec*sigpmdec) AND w2snr_pm > 8')
 
 
@@ -67,7 +74,7 @@ if __name__ == '__main__':
     a = ap.parse_args()
     os.makedirs(TILES, exist_ok=True)
     todo = a.pix or (list(range(HP.npix)) if a.all else tiles(a.maxb))
-    print(f'{len(todo)} tiles', flush=True)
+    print(f'{len(todo)} tiles -> {TILES}; cuts: {CUTS}', flush=True)
     t0 = time.time()
     for i, p in enumerate(todo):
         t = time.time()

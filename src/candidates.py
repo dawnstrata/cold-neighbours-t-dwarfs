@@ -43,11 +43,15 @@ MINB = float(os.environ.get('CNS_MINB', 0.0))
 DT = (57170.0 - 55400.0) / 365.25   # CatWISE reference epoch minus AllWISE mean epoch (~4.85 yr)
 R_MATCH = 3.0                       # arcsec (search radius; the accepted offset is set per source below)
 MW2_POLY = [-0.1694, 1.6744, 10.3795]   # M_W2(W1-W2), from known.py calibration
+TILES = os.path.join(ROOT, os.environ.get('CNS_TILES', os.path.join('data', 'tiles')))   # as in fetch.py
+# AllWISE colour gate at the earlier epoch: 0.2 mag below the server-side CatWISE floor (1.0 -> 0.8 originally; the
+# wide net, CNS_W1W2=0.7, gets 0.5)
+AW_W1W2 = float(os.environ.get('CNS_AW_W1W2', float(os.environ.get('CNS_W1W2', 1.0)) - 0.2))
 
 
 def load_tiles():
     rows = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'data', 'tiles', '*.csv'))):
+    for f in sorted(glob.glob(os.path.join(TILES, '*.csv'))):
         rows += list(csv.DictReader(open(f)))
     seen, out = set(), []
     for r in rows:
@@ -128,12 +132,12 @@ def allwise_test(cands):
             ra0, de0 = pts[3 * i + k][2], pts[3 * i + k][3]
             sep = lambda h: np.hypot((float(h['ra']) - ra0) * np.cos(np.radians(de0)), float(h['dec']) - de0) * 3600
             # the earlier-epoch source must also look like a clean, red point source: AllWISE cc_flags '0000' and
-            # W1-W2 > 0.8 (or no W1 measurement). A diffraction spike or halo 'moves' as the scan angle changes.
+            # W1-W2 > AW_W1W2 (0.8 by default; or no W1 measurement). A diffraction spike or halo 'moves' as the scan angle changes.
             # ... and not a dusty source: T/Y dwarfs have W2-W3 < ~2.5, so a W3 detection (S/N > 5) with W2-W3 > 3
             # means warm dust (YSO, AGB star, nebula) whose centroid can wander
             dusty = lambda h: bool(h['w3mpro']) and float(h['w3snr'] or 0) > 5 and float(h['w2mpro']) - float(h['w3mpro']) > 3.0
             clean = lambda h: (not any(ch in 'DPHO' for ch in h['cc_flags']) and not dusty(h) and
-                               (not h['w1mpro'] or float(h['w1mpro']) - float(h['w2mpro']) > 0.8))
+                               (not h['w1mpro'] or float(h['w1mpro']) - float(h['w2mpro']) > AW_W1W2))
             hs = [h for h in hits.get((i, k), []) if h['w2mpro'] and abs(float(h['w2mpro']) - w2) < 0.75
                   and (k == 0 or (sep(h) < min(tol, R_MATCH) and clean(h)))]
             if k > 0:
@@ -174,6 +178,8 @@ def physical(r):
 
 SWARM_R = 0.25      # deg
 SWARM_MAX = 5       # more than this many other quality movers (> 0.5"/yr) within SWARM_R -> 'swarm'
+SWARM_W1W2 = 1.0    # only movers this red count towards a swarm, so the veto does not tighten when the colour cut is
+                    # widened (a no-op for the original W1-W2 > 1 search; the wide net otherwise vetoed Gl 570D)
 
 
 def swarm(cands):
@@ -185,24 +191,38 @@ def swarm(cands):
     if not cands:
         return
     c = SkyCoord([float(r['ra_pm']) for r in cands] * u.deg, [float(r['dec_pm']) for r in cands] * u.deg)
-    fast = np.array([r['mu'] > 0.5 for r in cands])
+    fast = np.array([float(r['mu']) > 0.5 and float(r['w1w2']) > SWARM_W1W2 for r in cands])
     for i, r in enumerate(cands):
-        if r['confirmed'] or r['control_hit']:
+        r.setdefault('confirmed_raw', r['confirmed']); r.setdefault('control_raw', r['control_hit'])
+        if r['confirmed_raw'] or r['control_raw']:
             n = int(((c[i].separation(c).deg < SWARM_R) & fast).sum() - (1 if fast[i] else 0))
         else:
             n = -1
         r['swarm_n'] = n
         r['swarm'] = n > SWARM_MAX
-        r['confirmed_raw'], r['control_raw'] = r['confirmed'], r['control_hit']
-        r['confirmed'] = r['confirmed'] and not r['swarm']
-        r['control_hit'] = r['control_hit'] and not r['swarm']
+        r['confirmed'] = r['confirmed_raw'] and not r['swarm']
+        r['control_hit'] = r['control_raw'] and not r['swarm']
+
+
+def reswarm():
+    """Recompute only the swarm veto on an existing <CNS_RES>/candidates_all.csv (no new queries)."""
+    path = os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), 'candidates_all.csv')
+    cands = list(csv.DictReader(open(path)))
+    for r in cands:
+        r['confirmed_raw'] = r['confirmed_raw'] == 'True'; r['control_raw'] = r['control_raw'] == 'True'
+    swarm(cands)
+    print(f'after re-veto: confirmed {sum(r["confirmed"] for r in cands)}, control {sum(r["control_hit"] for r in cands)}')
+    with open(path, 'w', newline='') as fh:
+        w = csv.DictWriter(fh, list(cands[0].keys())); w.writeheader(); w.writerows(cands)
 
 
 def main():
+    if '--reswarm' in sys.argv:
+        return reswarm()
     rows = load_tiles()
     cands = [physical(r) for r in cuts(rows)]
-    print(f'{len(rows)} streamed rows from {len(glob.glob(os.path.join(ROOT, "data", "tiles", "*.csv")))} tiles; '
-          f'{len(cands)} pass quality cuts', flush=True)
+    print(f'{len(rows)} streamed rows from {len(glob.glob(os.path.join(TILES, "*.csv")))} tiles; '
+          f'{len(cands)} pass quality cuts (AllWISE colour gate W1-W2 > {AW_W1W2:g})', flush=True)
     cands = allwise_test(cands)
     swarm(cands)
     nconf = sum(r['confirmed'] for r in cands); nctrl = sum(r['control_hit'] for r in cands)

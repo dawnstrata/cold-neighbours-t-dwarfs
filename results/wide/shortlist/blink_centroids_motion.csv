@@ -1,0 +1,6 @@
+name,n_visits,pred_mux,pred_muy,meas_mux,meas_muy,err_mux,err_muy,moving,agrees
+J045525.86+531403.3,22,1130,-1270,4,-198,149,137,False,False
+J090730.05-055051.8,20,-184,24,-153,76,37,50,False,True
+J022721.69+134149.2,22,-276,-2,-191,46,37,38,False,True
+J094257.63+105312.6,22,168,356,-21,134,89,116,False,True
+J144600.93+193524.0,22,60,-246,17,-19,57,68,False,False

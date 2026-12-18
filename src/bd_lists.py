@@ -27,7 +27,8 @@ def tables_with_rows(t):
     hits, name, data = set(), None, False
     for line in t.splitlines():
         if line.startswith('#Name:'):
-            name, data = line.split()[1], False
+            parts = line.split()   # a truncated/error response can carry a bare '#Name:'
+            name, data = (parts[1] if len(parts) > 1 else None), False
         elif line.startswith('#') or not line.strip():
             continue
         elif line.startswith('--'):

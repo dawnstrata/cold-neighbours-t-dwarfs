@@ -21,6 +21,8 @@ RES = os.path.join(ROOT, os.environ.get('CNS_RES', 'results'))
 HP = HEALPix(nside=8, order='nested', frame='icrs')
 MAXB = float(os.environ.get('CNS_MAXB', 10.0))
 MINB = float(os.environ.get('CNS_MINB', 0.0))
+TILES = os.path.join(ROOT, os.environ.get('CNS_TILES', os.path.join('data', 'tiles')))   # as in fetch.py
+W1W2_MIN = float(os.environ.get('CNS_W1W2', 1.0))   # target population's colour floor = the server-side cut
 
 
 def footprint(done):
@@ -41,7 +43,7 @@ def f(r, k):
 
 
 def main():
-    done = {int(os.path.basename(p)[:-4]) for p in glob.glob(os.path.join(ROOT, 'data', 'tiles', '*.csv'))}
+    done = {int(os.path.basename(p)[:-4]) for p in glob.glob(os.path.join(TILES, '*.csv'))}
     allc = list(csv.DictReader(open(os.path.join(RES, 'candidates_all.csv'))))
     byname = {r['source_name']: r for r in allc}
     conf = list(csv.DictReader(open(os.path.join(RES, 'candidates.csv'))))
@@ -67,7 +69,7 @@ def main():
     with open(os.path.join(RES, 'known_recovery.csv'), 'w', newline='') as fh:
         w = csv.DictWriter(fh, list(rec[0].keys()) if rec else ['name']); w.writeheader(); w.writerows(rec)
     # the selection's target population: within reach of AllWISE (W2 < 15.6) and moving > 0.3"/yr
-    tgt = [r for r in rec if r['w2'] < 15.6 and r['mu'] > 0.3 and r['w1w2'] > 1.0]
+    tgt = [r for r in rec if r['w2'] < 15.6 and r['mu'] > 0.3 and r['w1w2'] > W1W2_MIN]
     area, band = footprint(done)
     summ = dict(b_range=[MINB, MAXB], tiles_done=len(done), area_deg2=area, band_area_deg2=band,
                 rows_streamed=sum(1 for _ in allc) and None,

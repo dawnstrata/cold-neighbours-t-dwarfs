@@ -1,4 +1,4 @@
-%% DRAFT for arXiv (astro-ph.SR). Not submitted. Status 2026-12-17.
+%% DRAFT for arXiv (astro-ph.SR). Not submitted. Status 2026-12-18 (candidates and wider-net search added).
 %% Every number is produced by code at github.com/dawnstrata/cold-neighbours-t-dwarfs.
 %% Red text marks numbers still being computed (SPHEREx spectral-type calibration).
 %% Compile: pdflatex, bibtex, pdflatex x2 (aastex701.cls and aasjournalv7.bst are in this folder).
@@ -22,7 +22,7 @@
 \IfFileExists{email.tex}{\input{email.tex}}{\email{address withheld in public draft}}
 
 \begin{abstract}
-I report five previously uncatalogued T dwarfs at photometric distances of 27--53\,pc. They were found in a search of CatWISE2020 for fast, red movers over the 34,089\,deg$^2$ at $|b|>10^\circ$. The search measures its own false-alarm rate with a time-reversed control and its completeness by blind recovery of known T and Y dwarfs. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, followed in WISE images over 2010--2024, and, for four of the five, recovered at an independent near-infrared epoch (UKIDSS 2008, VHS 2013, UHS 2013 and 2022). Forced photometry in 215--319 public SPHEREx exposures per object gives 0.75--5\um\ low-resolution spectra. All five show the methane absorption that defines the T class: the flux at 3.20--3.55\um\ is 0.09--0.29 of that at 3.90--4.20\um. With the same pipeline, the index is 0.97 for an L3.5 dwarf and $\approx0$ for a T7.3 dwarf. Calibrated on 29 known L5--T9 dwarfs measured with the same pipeline, the SPHEREx spectra give types of T3.5--T4.5 ($\pm1$ subtype), consistent with photometric types T3--T5. None of the five is in SIMBAD, the UltracoolSheet, SIMPLE, Gaia DR3 or DR4, or fifteen brown-dwarf discovery lists released in 2026. The work was carried out as an experimental, AI-driven public science effort; every step, including two corrections found during it, is public and reproducible.
+I report five previously uncatalogued T dwarfs at photometric distances of 27--53\,pc. They were found in a search of CatWISE2020 for fast, red movers over the 34,089\,deg$^2$ at $|b|>10^\circ$. The search measures its own false-alarm rate with a time-reversed control and its completeness by blind recovery of known T and Y dwarfs. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, followed in WISE images over 2010--2024, and, for four of the five, recovered at an independent near-infrared epoch (UKIDSS 2008, VHS 2013, UHS 2013 and 2022). Forced photometry in 215--319 public SPHEREx exposures per object gives 0.75--5\um\ low-resolution spectra. All five show the methane absorption that defines the T class: the flux at 3.20--3.55\um\ is 0.09--0.29 of that at 3.90--4.20\um. With the same pipeline, the index is 0.97 for an L3.5 dwarf and $\approx0$ for a T7.3 dwarf. Calibrated on 29 known L5--T9 dwarfs measured with the same pipeline, the SPHEREx spectra give types of T3.5--T4.5 ($\pm1$ subtype), consistent with photometric types T3--T5. None of the five is in SIMBAD, the UltracoolSheet, SIMPLE, Gaia DR3 or DR4, or fifteen brown-dwarf discovery lists released in 2026. Six further sources are T-dwarf or L/T-transition candidates. Three come from SPHEREx follow-up of movers the main pipeline had set aside, and three, of types T1--T2 at 25--46\,pc, from a wider search with looser colour and motion cuts that recovers 68\% of known L5--Y dwarfs blind and admits none of 74 time-reversed control hits. The work was carried out as an experimental, AI-driven public science effort; every step, including two corrections found during it, is public and reproducible.
 \end{abstract}
 
 \keywords{Brown dwarfs (185) --- T dwarfs (1679) --- Proper motions (1295) --- Solar neighborhood (1509) --- Spectrophotometry (1556)}
@@ -216,9 +216,48 @@ The work also illustrates two traps that a reproducible pipeline caught and that
 
 Near-infrared spectra would fix the subtypes more precisely. J0923$-$1959 ($J\approx17$) is the natural first target.
 
+\section{A wider net: L/T-transition candidates}
+\label{sec:wide}
+
+The main search keeps $W1-W2>1$ and $\mu>0.2''$\,yr$^{-1}$, which excludes most L/T-transition dwarfs ($W1-W2\approx0.6$--1.0) and slower, more distant T dwarfs. I reran it over the whole sky with $W1-W2>0.7$ and $\mu>0.1''$\,yr$^{-1}$, keeping every other rule, the time-reversed control and the blind-recovery test. All changes are opt-in, and with the default settings the code reproduces the original results. One rule was adjusted: the veto on fields crowded with spurious movers now counts only movers with $W1-W2>1$. Under the old rule, the extra movers in each field vetoed the known T7.5 companion Gl~570D.
+
+\textit{Completeness.} Blind recovery of known L5--Y dwarfs with $W2<15.6$ in the wider target population rises from 54\% (211/389) to 68\% (264/389), and recovery of T0--T4.5 dwarfs doubles, from 35\% to 72\%. In the original target population recovery is unchanged (179/236 in both runs).
+
+\textit{False alarms.} Two-epoch confirmation gives 582 movers against 49 control hits at high latitude, and 82 against 25 in the Galactic plane. In the newly opened colour and motion range the chance rates are 17\% and 44\%: in the plane, $W1-W2=0.7$--1 is the colour of millions of reddened giants and young stars. The NEOWISE refit removes them all: none of the 74 control hits passes it.
+
+\textit{Survivors.} 23 movers passed NEOWISE, were not in SIMBAD, the 27 discovery tables or the UltracoolSheet, and had not been examined in the main search. Twelve proved to be 2026 Backyard Worlds discoveries not yet in VizieR \citep{Schneider2026,Honaker2026}. That an automated pipeline with no human vetting recovers objects found by eye is an independent check of the method. For the three with spectroscopic types, SPHEREx gives T3$\to$T3.5, T2$\to$T2.5 and L9.5$\to$T0.5. Eight are galaxies, blends, nebulosity or are unverified, and one, in the plane, has weak methane but no optical counterpart at $W2=13.3$ and is more likely a reddened background source.
+
+Two survivors are new: CWISE J090730.05$-$055051.8 and CWISE J022721.69$+$134149.2 (Table~\ref{tab:cands}). Both are $z$-band dropouts in Pan-STARRS1 and the Legacy Surveys DR10, are confirmed as movers in AllWISE, NEOWISE and the WISE blinks, and show 3.3\um\ methane, which gives T2 (T1--T2.5). J0907$-$0550 has VHS $J=17.38$ ($J-W2=2.5$).
+
+A third comes from the movers that failed the NEOWISE refit. CWISE J064010.34$-$570748.9 ($b=-24^\circ$, $W2=14.27$, $W1-W2=0.81$) moves at $44\sigma$ in NEOWISE, at $(+15,+328)\pm5$\,mas\,yr$^{-1}$ from 595 detections. It failed only because the 28\,mas\,yr$^{-1}$ difference from CatWISE is $3.8\sigma$ against such small errors. SPHEREx gives $\mathrm{CH_4^{3.3}}=0.378\pm0.012$ and $\mathrm{CH_4^H}=1.09\pm0.04$, a type of T1 (T0.5--T1.5), and the Legacy Surveys DR10 have an $i$-dropout point source ($i=22.2$, $z=20.8$) $0.4''$ from the predicted position. A rule on the fractional disagreement ($<20\%$ of $\mu$) would admit J0640$-$5707 and no control hit; every other forward or control failure differs by at least 35\%.
+
+None of the three is in SIMBAD, the 27 tables, the UltracoolSheet, the 2026 Backyard Worlds lists \citep{Schneider2026,Honaker2026} or the SPHEREx brown-dwarf searches. An all-VizieR cone finds them only in generic surveys and in two WISE-colour-selected lists, of AGN and of high-redshift quasar candidates, where the known T7.3 J2049$-$4431 also appears. Gaia DR4 has no source within $5''$ of any of them.
+
+Two lessons carry over to other searches. White dwarfs with infrared excess reach $W1-W2>0.7$ and appear as a new class of impostor at these colours. And a NEOWISE pass is not sufficient for fast, poorly fitted movers: one survivor passed because the refit, seeded on the CatWISE track, followed nebulosity, and only the blink showed that nothing moves.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig_wide_spherex.png}
+\caption{SPHEREx DR1 spectrophotometry of the three wider-net candidates, with the spectroscopically typed Backyard Worlds T2 J1400$-$1439 and L9.5 J0716$+$5030 for comparison. Binning and normalisation as in Figure~\ref{fig:spherex}.\label{fig:wide}}
+\end{figure*}
+
+\begin{deluxetable*}{llcccccl}
+\tablecaption{T-dwarf and L/T-transition candidates\label{tab:cands}}
+\tablehead{\colhead{Name (CWISE)} & \colhead{Source} & \colhead{$W2$} & \colhead{$W1-W2$} & \colhead{$\mathrm{CH_4^{3.3}}$} & \colhead{$\mathrm{CH_4^H}$} & \colhead{SPHEREx type} & \colhead{Motion evidence} \\
+\colhead{} & \colhead{} & \colhead{(mag)} & \colhead{(mag)} & \colhead{} & \colhead{} & \colhead{} & \colhead{}}
+\startdata
+J065640.37$-$140647.3 & plane, NEOWISE fail & 15.26 & 1.09 & contam. & $0.49\pm0.08$ & $\approx$T4.5 & blinks, PS1--VHS; marginal \\
+J084029.97$-$031345.3 & NEOWISE fail & 15.17 & 1.65 & $0.11\pm0.03$ & $0.32\pm0.05$ & T6 (T5.5--T6.5) & PS1+VHS+CatWISE, $13\sigma$ \\
+J234430.82$-$173143.8 & blended mover & 15.45$^a$ & $\approx2^a$ & $0.16\pm0.03$ & $0.66\pm0.06$ & T4 (T3.5--T5) & NEOWISE, $5.4\sigma$ \\
+J090730.05$-$055051.8 & wider net & 14.86 & 0.78 & $0.32\pm0.02$ & $1.04\pm0.11$ & T2 (T1--T2.5) & AllWISE, NEOWISE, blinks \\
+J022721.69$+$134149.2 & wider net & 15.08 & 0.90 & $0.33\pm0.04$ & $1.03\pm0.13$ & T2 (T1--T2.5) & AllWISE, NEOWISE, blinks \\
+J064010.34$-$570748.9 & wider net, NEOWISE fail & 14.27 & 0.81 & $0.378\pm0.012$ & $1.09\pm0.04$ & T1 (T0.5--T1.5) & NEOWISE $44\sigma$, blinks \\
+\enddata
+\tablecomments{$^a$Legacy Surveys DR10 forced photometry of the resolved counterpart; the blended CatWISE values are 14.81 and 1.20. The $\mathrm{CH_4^{3.3}}$ of J0656$-$1406 is contaminated by a galaxy $1.6''$ away. Photometric distances are 25--35 (J0840), 35--46 (J0907, J0227) and 25--34\,pc (J0640). All need near-infrared spectra and parallaxes.}
+\end{deluxetable*}
+
 \section{Conclusions}
 
-I find five new T dwarfs at 27--53\,pc in CatWISE2020. Their motions are confirmed with time-reversed controls, NEOWISE refits, WISE blinks and independent near-infrared epochs. Their methane absorption is confirmed with public SPHEREx spectrophotometry, which, calibrated on 29 known L5--T9 dwarfs, places all five at T3.5--T4.5. Three further sources, CWISE J065640.37$-$140647.3, CWISE J084029.97$-$031345.3 and CWISE J234430.82$-$173143.8, are T-dwarf candidates. All code, intermediate tables and figures are public.
+I find five new T dwarfs at 27--53\,pc in CatWISE2020. Their motions are confirmed with time-reversed controls, NEOWISE refits, WISE blinks and independent near-infrared epochs. Their methane absorption is confirmed with public SPHEREx spectrophotometry, which, calibrated on 29 known L5--T9 dwarfs, places all five at T3.5--T4.5. Three further sources, CWISE J065640.37$-$140647.3, CWISE J084029.97$-$031345.3 and CWISE J234430.82$-$173143.8, are T-dwarf candidates. A wider search adds three L/T-transition candidates of type T1--T2 at 25--46\,pc, CWISE J090730.05$-$055051.8, CWISE J022721.69$+$134149.2 and CWISE J064010.34$-$570748.9, while raising blind recovery of known L5--Y dwarfs from 54\% to 68\% with no surviving control hits. All code, intermediate tables and figures are public.
 
 \begin{acknowledgments}
 This paper is an output of an experimental, AI-driven public science effort in astronomy. The search, analysis and drafting were carried out with Claude Code (Anthropic) using the model Claude Opus 5.5. The author directed the work, reviewed the results and takes responsibility for the content. \textit{Funding.} I am funded by a Junior Research Fellowship from Trinity College, Cambridge.

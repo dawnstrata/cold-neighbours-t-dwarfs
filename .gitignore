@@ -9,3 +9,4 @@ submission_rnaas/
 submission_rnaas.zip
 .venv
 docs/blinks_neowise_fail/*.gif
+data/tiles_wide/

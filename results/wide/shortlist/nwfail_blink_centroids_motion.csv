@@ -1,0 +1,2 @@
+name,n_visits,pred_mux,pred_muy,meas_mux,meas_muy,err_mux,err_muy,moving,agrees
+J064010.34-570748.9,16,-19,356,58,252,41,29,True,False
