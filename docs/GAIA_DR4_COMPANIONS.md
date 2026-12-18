@@ -72,4 +72,9 @@ Being new in Gaia does not make an object a new ultracool dwarf: many may alread
 - 2456646801399860736 is the unclassified 2MASS J01172601−1247532 [*].
 - 2142538358236028160 is a bare Gaia DR3 PM* entry.
 
-So about 16 of the 17 have no previous ultracool classification in SIMBAD. A check against the Gaia-era UCD catalogues (Smart 2017, Reylé 2018, Sarro 2023, GCNS) is in `results/novelty/dr4_singles_ucd_catalogs.txt`.
+So about 16 of the 17 have no previous ultracool classification in SIMBAD. A check against the Gaia-era UCD catalogues on the CfA VizieR mirror (Smart 2017, Reylé 2018, Sarro 2023, GCNS; results in `results/novelty/dr4_singles_ucd_catalogs.txt`) gives:
+- 1557363701402361344: in Reylé 2018 and GCNS (the known L2).
+- 2142538358236028160: in GCNS through DR3 2142538358231933184 at the same position. It **already had a DR3 parallax** under another source ID, so the "first DR4 parallax" label is wrong for it; it is dropped.
+- 828682333108939008: its GCNS match is its 4″ emission-line neighbour, not itself.
+
+**Net: 15 of the 17 have no previous entry in SIMBAD or in the UCD catalogues checked.** These are late-M/early-L dwarfs at 34–49 pc whose first parallaxes come from Gaia DR4.

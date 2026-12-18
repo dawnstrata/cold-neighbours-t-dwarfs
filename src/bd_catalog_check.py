@@ -11,6 +11,10 @@ CATS = {'J/A+A/695/A195': 'new UCD candidates from multi-epoch WISE (2025)', 'J/
         'J/ApJ/918/11': 'Meisner 2021 Backyard Worlds', 'J/AJ/159/257': 'Best 2020', 'J/ApJ/935/15': 'Schapera/ Backyard 2022',
         'J/AJ/167/253': 'Rothermich 2024'}   # positive controls: J1130+3139 -> Meisner 2020a; J0006-1905 -> J/A+A/695/A195 (T6--T8)
 
+import os
+if os.environ.get('CNS_CATS'):   # e.g. Gaia-era UCD catalogues for M/L dwarfs
+    CATS = {c: c for c in os.environ['CNS_CATS'].split(',')}
+
 
 def cone(cat, ra, de, r):
     for k in range(3):
