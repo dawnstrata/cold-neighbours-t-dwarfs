@@ -1,18 +1,57 @@
 cff-version: 1.2.0
-message: "If you use these search results or this code, please cite it as below."
-title: "Cold neighbours hiding in the Galactic plane: a CatWISE search for nearby brown dwarfs with time-reversed controls"
-type: dataset
+message: "If you use these results, catalogues or code, please cite them as below."
+title: "Cold neighbours: new T dwarfs from CatWISE2020 motions with time-reversed controls, SPHEREx methane spectrophotometry, and Gaia DR4 first-parallax ultracool dwarfs"
+type: software
 authors:
   - family-names: Walton
-    given-names: Craig
+    given-names: Craig R.
     orcid: "https://orcid.org/0000-0003-2659-644X"
-version: "0.1.0"
-date-released: "2026-12-17"
-license: [MIT, CC-BY-4.0]
-repository-code: "https://github.com/dawnstrata/cold-neighbours-search"
+    affiliation: "Trinity College and Institute of Astronomy, University of Cambridge"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/dawnstrata/cold-neighbours-t-dwarfs"
+url: "https://github.com/dawnstrata/cold-neighbours-t-dwarfs"
 abstract: >-
-  A streamed CatWISE2020 search of the Galactic plane (|b| < 10 deg, 9,900 deg^2) for nearby cold brown dwarfs.
-  Apparent fast red movers are confirmed against AllWISE at the back-propagated position, with the identical test at
-  the time-reversed position as a false-alarm control. 30 movers confirmed (3 expected by chance); 12/16 targeted known
-  T/Y dwarfs recovered blind; 8 confirmed movers not in SIMBAD are listed as candidates.
-keywords: [brown dwarfs, T dwarfs, Y dwarfs, solar neighbourhood, CatWISE, proper motions, Galactic plane, null results]
+  Continuation of a streamed CatWISE2020 search for nearby cold brown dwarfs, in which every apparent fast, red
+  mover is confirmed against an independent earlier epoch and the identical test at the time-reversed position
+  serves as a false-alarm control. This release contains: five new T dwarfs within 55 pc and further T and
+  L/T-transition candidates, typed with SPHEREx DR1 methane indices calibrated on L5-Y1 dwarfs; a wider-cut search
+  with blind recovery of known dwarfs; Gaia DR4 searches for ultracool dwarfs with first parallaxes and for
+  common-parallax companions; a candidate ledger; and corrections where objects proved to be previously reported.
+  Null and negative results are reported as results. Findings are also logged on Skydex (skydex.org).
+keywords:
+  - brown dwarfs
+  - T dwarfs
+  - ultracool dwarfs
+  - solar neighbourhood
+  - CatWISE
+  - SPHEREx
+  - Gaia DR4
+  - proper motions
+  - null results
+references:
+  - type: software
+    title: "Cold neighbours hiding in the Galactic plane (RNAAS submission version)"
+    authors:
+      - family-names: Walton
+        given-names: Craig R.
+    url: "https://github.com/dawnstrata/cold-neighbours-search"
+  - type: data
+    title: "Five T dwarfs with SPHEREx methane (Skydex entry)"
+    authors:
+      - family-names: Walton
+        given-names: Craig R.
+    url: "https://skydex.org/cwise-five-t-dwarfs-spherex-methane"
+  - type: data
+    title: "L/T-transition and T-dwarf candidates with SPHEREx (Skydex entry)"
+    authors:
+      - family-names: Walton
+        given-names: Craig R.
+    url: "https://skydex.org/cwise-lt-t-dwarf-candidates-spherex"
+  - type: data
+    title: "Gaia DR4 first-parallax ultracool dwarfs (Skydex entry)"
+    authors:
+      - family-names: Walton
+        given-names: Craig R.
+    url: "https://skydex.org/gaia-dr4-first-parallax-ultracool"

@@ -428,3 +428,7 @@ UKIRT Hemisphere Survey DR3 (Dye et al. 2018) via the WFAU WSA. Pan-STARRS1 DR2 
 SIMBAD (CDS, Strasbourg; CfA mirror). See [`docs/LITERATURE.md`](docs/LITERATURE.md).
 
 Code: MIT. Results tables: CC BY 4.0. Author: Craig Walton (ORCID 0000-0003-2659-644X). Built with Claude Code.
+
+## Citing
+
+Citation metadata are in [`CITATION.cff`](CITATION.cff) (GitHub shows a *Cite this repository* button) and [`.zenodo.json`](.zenodo.json). Once the repository is linked to Zenodo, each tagged release receives a DOI, which is the identifier to cite and is indexed by NASA ADS.

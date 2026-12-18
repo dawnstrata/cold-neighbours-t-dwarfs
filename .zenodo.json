@@ -1,0 +1,21 @@
+{
+  "title": "Cold neighbours: new T dwarfs from CatWISE2020 motions with time-reversed controls, SPHEREx methane spectrophotometry, and Gaia DR4 first-parallax ultracool dwarfs",
+  "upload_type": "software",
+  "description": "<p>Continuation of a streamed CatWISE2020 search for nearby cold brown dwarfs, in which every apparent fast, red mover is confirmed against an independent earlier epoch and the identical test at the time-reversed position serves as a false-alarm control.</p><p>This release contains: five new T dwarfs within 55 pc and further T and L/T-transition candidates, typed with SPHEREx DR1 methane indices calibrated on L5&ndash;Y1 dwarfs; a wider-cut search with blind recovery of known dwarfs; Gaia DR4 searches for ultracool dwarfs with first parallaxes and for common-parallax companions; a candidate ledger; and corrections where objects proved to be previously reported. Null and negative results are reported as results.</p><p>Findings are also logged on Skydex: cwise-five-t-dwarfs-spherex-methane, cwise-lt-t-dwarf-candidates-spherex and gaia-dr4-first-parallax-ultracool.</p>",
+  "creators": [
+    {
+      "name": "Walton, Craig R.",
+      "affiliation": "Trinity College and Institute of Astronomy, University of Cambridge",
+      "orcid": "0000-0003-2659-644X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["brown dwarfs", "T dwarfs", "ultracool dwarfs", "solar neighbourhood", "CatWISE", "SPHEREx", "Gaia DR4", "proper motions", "null results"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/dawnstrata/cold-neighbours-search", "relation": "isContinuationOf", "resource_type": "software"},
+    {"identifier": "https://skydex.org/cwise-five-t-dwarfs-spherex-methane", "relation": "isDocumentedBy", "resource_type": "dataset"},
+    {"identifier": "https://skydex.org/cwise-lt-t-dwarf-candidates-spherex", "relation": "isDocumentedBy", "resource_type": "dataset"},
+    {"identifier": "https://skydex.org/gaia-dr4-first-parallax-ultracool", "relation": "isDocumentedBy", "resource_type": "dataset"}
+  ]
+}
