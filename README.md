@@ -8,6 +8,19 @@ measure blind recovery. Null and negative results are reported as results.
 
 ![summary](results/summary.png)
 
+> **This repository (`cold-neighbours-t-dwarfs`) continues the work after the RNAAS submission.** The submitted research note, with its wording frozen, is at [github.com/dawnstrata/cold-neighbours-search](https://github.com/dawnstrata/cold-neighbours-search). New here:
+>
+> - **arXiv draft** [`paper/tdwarfs_arxiv.tex`](paper/tdwarfs_arxiv.tex): *Five new T dwarfs within 55 pc*, with SPHEREx DR1 methane spectrophotometry. The methane indices are calibrated on UltracoolSheet L5–Y1 dwarfs measured with the same pipeline (`src/spherex_calib.py`, `paper/fig_calib.png`). The earlier RNAAS-length note is kept in `paper/rnaas/`.
+> - **Corrected blinks:** sky-subtracted, unbiased centroids (`src/blink.py`). The plane candidates are now withdrawn: none moves.
+> - **A sixth T-dwarf candidate, in the plane:** CWISE J065640.37−140647.3 (≈T4.5, ≈35 pc). It shows SPHEREx H-band methane, a blue J−Ks and a Pan-STARRS y-only detection; its motion is probable but not yet secure. See [`docs/PLANE_SPHEREX.md`](docs/PLANE_SPHEREX.md).
+> - **Gaia DR4 searches:**
+>   - nearby ultracool dwarfs missing from the UltracoolSheet;
+>   - common-parallax companions (37 pairs against 1 in the control), including a blind recovery of the known brown dwarf SCR J1214−2345 B and seven pairs with new DR4 parallaxes;
+>   - 17 late-M/early-L dwarfs with first parallaxes in DR4.
+>   See [`docs/GAIA_DR4_COMPANIONS.md`](docs/GAIA_DR4_COMPANIONS.md). SIMBAD checks are pending (CDS was down overnight on 2026-12-17/18).
+> - **Wider CatWISE cuts:** see `docs/WIDE_SEARCH.md` once the wider-net run reports.
+> - **Not useful:** the SPHEREx HiPS all-sky cube (`src/spherex_cube.py`) gives a quick spectrum in about 5 s per source, but for W2 ≈ 14–15 sources its aperture indices are badly biased (J1433: −2.2 against 0.29 from forced photometry). It is for visualisation only, as IRSA says.
+
 **Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: five plausible new T dwarfs at 27–53 pc, each confirmed at three or more epochs. The two strongest are CWISE J092328.77−195927.1 (≈T5, ≈27 pc) and CWISE J143327.65+092806.9 (≈T3.5, ≈38 pc). The very red mover CWISE J204928.79−443146.9, briefly reported here as a new candidate, turned out to be a known T7 (Tinney et al. 2018); see the correction below. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
 [`results/summary.json`](results/summary.json).
 
