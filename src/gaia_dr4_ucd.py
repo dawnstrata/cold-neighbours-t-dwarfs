@@ -41,6 +41,23 @@ def tap(url, q, **kw):
     raise RuntimeError('TAP failed: ' + q[:80])
 
 
+def tap_async(base, q, poll=20, maxwait=3600):
+    """Async TAP job (for full-sky scans that exceed the sync time limit)."""
+    r = requests.post(base.replace('/sync', '/async'), data=dict(REQUEST='doQuery', LANG='ADQL', FORMAT='csv',
+                                                                  QUERY=q, PHASE='RUN'), timeout=300, allow_redirects=False)
+    job = r.headers.get('Location') or r.url
+    t0 = time.time()
+    while time.time() - t0 < maxwait:
+        ph = requests.get(job + '/phase', timeout=120).text.strip()
+        if ph == 'COMPLETED':
+            t = requests.get(job + '/results/result', timeout=900).text
+            return list(csv.DictReader(io.StringIO(t)))
+        if ph in ('ERROR', 'ABORTED'):
+            raise RuntimeError('async job ' + ph + ': ' + requests.get(job + '/error', timeout=60).text[:300])
+        time.sleep(poll)
+    raise RuntimeError('async job timed out')
+
+
 def write(name, rows):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name), 'w', newline='') as fh:
