@@ -22,7 +22,7 @@ Inputs and outputs:
 | Legacy Surveys DR10 | PSF, z = 20.5, i ≈ 24.3 (faint), no g; offset (−0.36″, +0.17″) from CatWISE, consistent with the motion for a 2016–17 epoch |
 | NEOWISE refit | (−189, +160) ± (61, 58) mas/yr, 2.9σ: the reason it was set aside |
 | blinks (corrected centroids) | (186, 51) ± (49, 64) in the blink sign convention, against predicted (335, 140) |
-| ground-based fit (VHS J, VHS Ks, PS1, CatWISE) | **(−264, +107) ± 27 mas/yr**, χ² = 0.1; along the CatWISE direction |
+| ground-based fit (VHS J, VHS Ks, PS1, CatWISE) | **(−287, +116) ± 29 mas/yr**, CatWISE reference epoch 2015.4; within 1.6σ of the CatWISE motion |
 | UltracoolSheet | nothing within 5′; also not in our known-BD lists |
 | literature | a web search finds nothing; SIMBAD has been down all night and is still to be checked |
 
