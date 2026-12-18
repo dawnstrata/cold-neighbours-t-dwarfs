@@ -22,7 +22,7 @@ Inputs and outputs:
 | Legacy Surveys DR10 | PSF, z = 20.5, i ≈ 24.3 (faint), no g; offset (−0.36″, +0.17″) from CatWISE, consistent with the motion for a 2016–17 epoch |
 | NEOWISE refit | (−189, +160) ± (61, 58) mas/yr, 2.9σ: the reason it was set aside |
 | blinks (corrected centroids) | (186, 51) ± (49, 64) in the blink sign convention, against predicted (335, 140) |
-| ground-based fit (VHS J, VHS Ks, PS1, CatWISE) | **(−287, +116) ± 29 mas/yr**, CatWISE reference epoch 2015.4; within 1.6σ of the CatWISE motion |
+| ground-based fit (8 PS1 single-epoch detections 2010.9–2013.9, mostly y; VHS J, Ks; CatWISE at 2015.4) | **(−281, +126) ± 23 mas/yr**, χ²/dof ≈ 0.15. The total motion is detected at ≈13σ without NEOWISE, consistent with CatWISE (−334, +140) at 2.3σ and 0.6σ |
 | UltracoolSheet | nothing within 5′; also not in our known-BD lists |
 | literature | not in 14 brown-dwarf/motion catalogues on the CfA VizieR mirror (`src/bd_catalog_check.py`, `results/novelty/bd_catalog_check.txt`): 2025 multi-epoch-WISE UCD candidates (J/A+A/695/A195), Meisner 2020a/b, Kirkpatrick 2019/2021, Best 2020/2021, Meisner 2021, Rothermich 2024, DES Y3 LT, and others. Positive controls recovered: CWISEP J1130+3139 → Meisner 2020a; J0006−1905 → J/A+A/695/A195. J0656−1406 is likewise in none. A web search finds nothing. SIMBAD (CDS and the CfA mirror) is still unavailable |
 
@@ -30,7 +30,7 @@ Sanity checks against the 29 calibrators:
 - The SPHEREx 4.0–4.6 µm flux is about twice a naive W2 conversion. This is normal for T dwarfs: the calibrators have a median ratio of 1.8, and T4–T7 dwarfs 1.6–2.5. It is not a blend sign. The same holds for J0656−1406.
 - J−W2 = 1.9 and W1−W2 = 1.65 fall within the calibrated T4–T6 range: T4–T6 calibrators have J−W2 = 1.7–2.1 and W1−W2 = 1.2–2.0.
 
-At T6, M_W2 ≈ 12.5–13 gives d ≈ 25–35 pc and v_tan ≈ 35–60 km/s. **Status: candidate** (methane strong, motion ~3–4σ from the ground). A near-infrared spectrum and a parallax are needed. Gaia cannot help (i ≈ 24).
+At T6, M_W2 ≈ 12.5–13 gives d ≈ 25–35 pc and v_tan ≈ 35–60 km/s. **Status: candidate** (strong methane; ground-based motion ≈13σ). A near-infrared spectrum and a parallax are needed. Gaia cannot help (i ≈ 24).
 
 ## The other 22
 
