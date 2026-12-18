@@ -25,6 +25,13 @@ Results are in [`results/followup_plane_blink_centroids_motion.csv`](../results/
   - H-band methane gives CH4_H = 0.49 ± 0.08, about T4.5 (T4–T5). A galaxy blend cannot produce H-band methane absorption.
   - The 3.2–4.2 µm fluxes are about twice what W2 implies, so the 1.6″ neighbour contaminates them. CH4_3.3 = 0.18 ± 0.03 may therefore be biased low; the CH4_H index is the robust one.
 - **Distance:** at T4.5, W2 gives about 32 pc and J about 41 pc, so roughly 35 pc. That makes v_tan ≈ 40 km/s.
-- **Weak point: motion.** The NEOWISE single-exposure refit finds no significant motion. The corrected blinks give 4.7σ, consistent with CatWISE. At |b| = 5° and W2 = 15.3 the confirmation is marginal.
+- **Motion: the weakest link.** The NEOWISE single-exposure refit finds no significant motion. The corrected blinks give 4.7σ in RA, consistent with CatWISE, and the PS1 → VHS positions agree in RA. Overall the motion is probable but not secure.
+- **Independent ground-based motion (PS1 → VHS).**
+  - Positions relative to the CatWISE 2015.40 position (″, east/north):
+    - PS1 y-only object PSO J104.1684−14.1131 (epoch 2012.29, 5 detections, ±0.04″): (+0.52, +0.17);
+    - VHS J (2014.64): (−0.15, +0.43).
+  - That gives μ = (−282, +109) mas/yr over 2.35 yr.
+  - The neighbouring galaxy, measured the same way, gives a frame offset that changes this to (−186, +124) mas/yr.
+  - CatWISE predicts (−247, +20). The RA motion is confirmed in direction and size at about 4σ; Dec agrees less well (about 2σ, since a y-band versus J-band centroid on a faint source is rough).
 - **Novelty:** not in the UltracoolSheet within 2′, and not in the 27 discovery tables `src/bd_lists.py` searched earlier. SIMBAD is not yet re-checked (CDS was down).
 - **Next:** a second VHS or UKIDSS epoch, or a deeper image, to measure the motion; then a near-infrared spectrum.
