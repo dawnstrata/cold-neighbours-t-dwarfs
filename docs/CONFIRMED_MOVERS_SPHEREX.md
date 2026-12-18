@@ -1,6 +1,6 @@
 # SPHEREx on 59 two-epoch-confirmed movers outside the UltracoolSheet (2026-12-18)
 
-**What:** 59 high-latitude CatWISE movers that passed the AllWISE two-epoch confirmation (`confirmed`, from `results/highlat/candidates.csv`). None has an UltracoolSheet object within max(20″, 17 yr × μ), and none had SPHEREx photometry yet. The same forced photometry and calibrated index→type relation as for the five were used. J045228.61−614041.3 hung twice in the SPHEREx cutout service and is not measured; 58 are.
+**What:** 59 high-latitude CatWISE movers that passed the AllWISE two-epoch confirmation (`confirmed`, from `results/highlat/candidates.csv`). None has an UltracoolSheet object within max(20″, 17 yr × μ), and none had SPHEREx photometry yet. The same forced photometry and calibrated index→type relation as for the five were used. J045228.61−614041.3 is not measured; 58 are. It lies in the SPHEREx deep field near the south ecliptic pole, with 20,778 exposures against the usual 200–450, so a full run takes hours. It needs a capped exposure subset.
 
 Inputs and outputs:
 - Targets: `results/highlat/confirmed_unscreened_spherex_targets.txt`
