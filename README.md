@@ -17,7 +17,7 @@ measure blind recovery. Null and negative results are reported as results.
 > - **Gaia DR4 searches:**
 >   - nearby ultracool dwarfs missing from the UltracoolSheet;
 >   - common-parallax companions (37 pairs against 1 in the control), including a blind recovery of the known brown dwarf SCR J1214−2345 B and seven pairs with new DR4 parallaxes;
->   - 17 late-M/early-L dwarfs with first parallaxes in DR4.
+>   - 15 late-M/early-L dwarfs at 34–49 pc with first parallaxes in DR4 and no prior entry in SIMBAD or the Gaia-era UCD catalogues (two of the original 17 dropped: one known L2, one with a DR3 parallax under another ID).
 >   See [`docs/GAIA_DR4_COMPANIONS.md`](docs/GAIA_DR4_COMPANIONS.md). SIMBAD checks are pending (CDS was down overnight on 2026-12-17/18).
 > - **Wider CatWISE cuts:** see `docs/WIDE_SEARCH.md` once the wider-net run reports.
 > - **Not useful:** the SPHEREx HiPS all-sky cube (`src/spherex_cube.py`) gives a quick spectrum in about 5 s per source, but for W2 ≈ 14–15 sources its aperture indices are badly biased (J1433: −2.2 against 0.29 from forced photometry). It is for visualisation only, as IRSA says.
