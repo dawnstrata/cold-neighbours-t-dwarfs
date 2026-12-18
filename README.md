@@ -1,5 +1,7 @@
 # Cold neighbours hiding in the Galactic plane: a CatWISE search for nearby brown dwarfs, with time-reversed controls
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25392553.svg)](https://doi.org/10.5281/zenodo.25392553)
+
 A streamed search of **CatWISE2020** motions for nearby, cold brown dwarfs (T and Y dwarfs within ~50 pc) in the
 crowded Galactic plane (|b| < 10°). That is where the solar neighbourhood census is least complete. Every
 apparent fast, red mover is tested against an **independent earlier epoch** (AllWISE, 2010). The identical test is
@@ -431,4 +433,4 @@ Code: MIT. Results tables: CC BY 4.0. Author: Craig Walton (ORCID 0000-0003-2659
 
 ## Citing
 
-Citation metadata are in [`CITATION.cff`](CITATION.cff) (GitHub shows a *Cite this repository* button) and [`.zenodo.json`](.zenodo.json). Once the repository is linked to Zenodo, each tagged release receives a DOI, which is the identifier to cite and is indexed by NASA ADS.
+Citation metadata are in [`CITATION.cff`](CITATION.cff) (GitHub shows a *Cite this repository* button) and [`.zenodo.json`](.zenodo.json). Each tagged release is archived on Zenodo. Cite the concept DOI [`10.5281/zenodo.25392553`](https://doi.org/10.5281/zenodo.25392553), which always resolves to the latest version (v1.0.1: `10.5281/zenodo.25392554`).

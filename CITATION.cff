@@ -7,8 +7,16 @@ authors:
     given-names: Craig R.
     orcid: "https://orcid.org/0000-0003-2659-644X"
     affiliation: "Trinity College and Institute of Astronomy, University of Cambridge"
-version: "1.0.0"
+version: "1.0.1"
+doi: "10.5281/zenodo.25392553"
 date-released: "2026-12-18"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25392553"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25392554"
+    description: "Version 1.0.1"
 license: MIT
 repository-code: "https://github.com/dawnstrata/cold-neighbours-t-dwarfs"
 url: "https://github.com/dawnstrata/cold-neighbours-t-dwarfs"
